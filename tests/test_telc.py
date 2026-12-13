@@ -68,7 +68,7 @@ class ScoringTests(unittest.TestCase):
 
 
 class AppTests(unittest.TestCase):
-    def test_app_manual_and_mock_ai_same_frozen_reply(self):
+    def test_ai_grading_retries_same_reply_and_saves_once(self):
         with patch("src.common.storage.save_attempt") as save, patch(
             "src.ui.letter_view.auto_grade"
         ) as grade:
@@ -89,25 +89,21 @@ class AppTests(unittest.TestCase):
             self.assertFalse(at.button(key="telc_finish").disabled)
             at.button(key="telc_finish").click().run()
             self.assertFalse(at.exception)
-            self.assertEqual(grade.call_count, 0)
-            at.radio[0].set_value("on_task")
-            for box in at.checkbox:
-                box.check()
-            at.selectbox(key="telc_band_2_communicative_structure").set_value("B")
-            at.selectbox(key="telc_band_2_linguistic_accuracy").set_value("A")
-            next(b for b in at.button if b.key and b.key.startswith("FormSubmitter")).click().run()
-            self.assertFalse(at.exception)
-            self.assertEqual(save.call_args.args[0]["telc_points"], 39)
-            self.assertEqual(save.call_args.args[0]["mode"], "manual")
-
-            at.button(key="telc_auto").click().run()
-            self.assertFalse(at.exception)
+            self.assertFalse(at.tabs)
+            self.assertFalse(at.radio)
+            self.assertFalse(at.checkbox)
+            self.assertEqual(grade.call_count, 1)
             self.assertTrue(at.error)
-            self.assertEqual(save.call_count, 1)
-            at.button(key="telc_auto").click().run()
+            save.assert_not_called()
+            at.button(key="telc_retry").click().run()
             self.assertFalse(at.exception)
             self.assertFalse(at.error)
             self.assertEqual(grade.call_args.args[1], "Danke!")
             self.assertEqual(save.call_args.args[0]["telc_points"], 39)
             self.assertEqual(save.call_args.args[0]["mode"], "auto")
-            self.assertEqual(save.call_count, 2)
+            at.run()
+            self.assertEqual(grade.call_count, 2)
+            self.assertEqual(grade.call_args_list[0], grade.call_args_list[1])
+            save.assert_called_once()
+            at.button(key="telc_new").click().run()
+            self.assertEqual(at.text_area[0].value, "")
