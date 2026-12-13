@@ -24,6 +24,13 @@ Grade communicative_structure (II) holistically: register for this recipient, fo
 coherent sequence, connections, appropriate everyday vocabulary and language functions.
 A = strong B1, B = adequate B1 with simple cohesive sentences, C = A2, D = A1 or below.
 Do not require advanced vocabulary or connectors where ordinary German works.
+For II, judge how the ideas actually expressed fit together, not how many points
+were covered. B can be a simple, followable linear sequence with some repetition
+or an occasional register slip. C typically relies on short, formulaic statements
+linked mainly by basic connectors, with little development of the relationships
+between ideas. Look for meaningful links such as a reason leading to a proposal,
+not merely the presence of conjunctions. Cite a specific transition in the
+rationale for II. Count grammatical faults under III, not as poor organization.
 Grade linguistic_accuracy (III) independently: grammar, spelling, punctuation and clarity.
 A = generally controlled and clear despite occasional slips; B = adequate control and
 mostly clear despite recurring errors; C = basic structures, systematic elementary

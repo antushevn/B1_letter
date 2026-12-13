@@ -16,7 +16,7 @@ load_dotenv()
 # Model tiering: offline content generation stays on cheap Haiku; the two
 # grading paths (the only live calls the app makes) run on Sonnet at low
 # effort for noticeably better error analysis at moderate cost.
-TOPIC_MODEL = "claude-haiku-4-5-20251001"
+TOPIC_MODEL = "claude-sonnet-5"
 CHECK_MODEL = "claude-sonnet-5"
 PICTURE_MODEL = "claude-sonnet-5"
 
