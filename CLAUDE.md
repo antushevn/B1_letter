@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A LangGraph-based trainer for the B1 German exam with three practice modules:
 
-- **Letter** — write the exam letter (Goethe-Zertifikat B1 / telc B1 format), get examiner-style grading.
+- **Letter** — practise Zertifikat Deutsch / telc Deutsch B1 writing with manual or AI grading; see TELC.md.
 - **Grammar** — B1 grammar topics with offline exercises; topics are recommended based on the
   learner's actual error history from the other modules.
 - **Picture description** — the DTZ (telc A2·B1) Sprechen Teil 2 task practised in written form;
@@ -15,9 +15,9 @@ A LangGraph-based trainer for the B1 German exam with three practice modules:
 ## Stack
 
 - Python 3.12
-- LangGraph — orchestrates the letter and picture flows (human-in-the-loop interrupts)
+- LangGraph — orchestrates the picture flow (human-in-the-loop interrupt)
 - Anthropic Claude API — Sonnet (`claude-sonnet-5`, effort "low") for the two grading calls;
-  Haiku for offline content generation and the topic fallback (see `src/common/llm.py`)
+  Haiku for legacy offline content generation (see `src/common/llm.py`)
 - Streamlit — multi-page web UI (`st.navigation`)
 
 Versioning: bump `APP_VERSION` in `src/version.py` (+ pyproject) on user-visible changes —
@@ -49,14 +49,15 @@ src/common/
   llm.py                   shared Anthropic client, model tiering, secrets bridge
   storage.py               attempt persistence + aggregations (all modules); MongoDB
                            backend when MONGO_URI is set, else data/history.jsonl
-src/letter/                LangGraph flow: generate_topic → await_letter → check_letter
+src/letter/                offline telc task deck + deterministic scoring + AI adapter
 src/picture/               LangGraph flow: pick_picture → await_description → check_description
 src/grammar/               no LLM: curriculum loader + deterministic checking + recommendations
 src/ui/
   i18n.py                  every UI string (ru/de/en); feedback language follows the UI language
   *_view.py                one render(T) per page; widgets.py has shared render helpers
 data/
-  topics.json              pre-generated letter tasks (scripts/build_topic_pool.py, committed)
+  telc_topics.json         original telc B1 practice tasks (offline)
+  topics.json              legacy task bank, not used for telc practice
   grammar_curriculum.json  hand-authored: 12 topics × lesson (3 langs, markdown with tables,
                            memory hooks, typical mistakes) × 8 verified core exercises
   grammar_pool.json        extended exercise pool (scripts/build_grammar_pool.py, Batch API,
@@ -70,8 +71,7 @@ data/
 Key design decisions:
 
 - **Cost control**: content that can be pre-generated lives in `data/` and ships with the repo.
-  The grammar module makes **zero** API calls; the letter/picture modules make exactly one grading
-  call per attempt (Haiku). `await_*` nodes are `interrupt()` nodes — the graph pauses and resumes
+  The grammar module makes **zero** API calls; automatic letter and picture rating each make one grading call (Sonnet). `await_*` nodes are `interrupt()` nodes — the graph pauses and resumes
   via `Command(resume=...)` across Streamlit reruns (MemorySaver checkpointer, thread_id per session).
 - **Error taxonomy is the integration point**: `storage.ERROR_CATEGORIES` tags every graded error
   (letter + picture) and every grammar topic declares which categories it trains

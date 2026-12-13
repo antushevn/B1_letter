@@ -3,6 +3,7 @@ import streamlit as st
 
 from ..common import storage
 from ..grammar.content import load_topics
+from ..letter.telc import MAX_POINTS, RUBRIC
 from .widgets import render_readiness
 
 
@@ -42,6 +43,27 @@ def _scored_module_tab(T, attempts, extra_col=None):
             key, label = extra_col
             row[label] = a.get(key, "")
         rows.append(row)
+    st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+
+
+def _telc_letter_tab(T, attempts):
+    if not attempts:
+        st.info(T["stats_no_data"])
+        return
+    rows = []
+    for a in reversed(attempts[-30:]):
+        if a.get("rubric") == RUBRIC and isinstance(a.get("telc_points"), int):
+            rating = f"{a['telc_points']} / {MAX_POINTS} ({a.get('mode', 'auto')})"
+            scale = "telc Deutsch B1"
+        else:
+            rating = T["score_labels"].get(a.get("score", ""), a.get("score", ""))
+            scale = "Legacy"
+        rows.append({
+            T["col_date"]: (a.get("timestamp", "") or "")[:16].replace("T", " "),
+            T["col_topic"]: a.get("topic", ""),
+            T["col_score"]: rating,
+            "Rubric": scale,
+        })
     st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
 
 
@@ -105,7 +127,7 @@ def render(T):
         [T["tab_letter"], T["tab_picture"], T["tab_grammar"]]
     )
     with tab_letter:
-        _scored_module_tab(T, storage.load_attempts("letter"))
+        _telc_letter_tab(T, storage.load_attempts("letter"))
     with tab_picture:
         _scored_module_tab(
             T, storage.load_attempts("picture"), extra_col=("scene", T["col_scene"])

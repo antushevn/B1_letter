@@ -27,7 +27,7 @@ def render_readiness(T, attempts):
     return s
 
 
-def render_assessment(T, result, criterion_keys, criterion_labels, missing_label):
+def render_assessment(T, result, criterion_keys, criterion_labels, missing_label, *, show_error_weight=True):
     """The common "graded work" block: score badge, feedback, criterion grades,
     missing points, positives, and the error list."""
     score = result.get("score", "")
@@ -60,7 +60,8 @@ def render_assessment(T, result, criterion_keys, criterion_labels, missing_label
     errors = result.get("errors") or []
     if errors:
         st.subheader(f"{T['errors']} ({len(errors)})")
-        _severity_summary(T, errors)
+        if show_error_weight:
+            _severity_summary(T, errors)
         # Worst errors first so the learner reads the important ones on top.
         order = {"critical": 0, "moderate": 1, "minor": 2}
         ranked = sorted(

@@ -6,6 +6,7 @@ the environment before the client is created.
 """
 
 import os
+from functools import lru_cache
 
 from anthropic import Anthropic
 from dotenv import load_dotenv
@@ -40,9 +41,13 @@ def _bridge_streamlit_secrets() -> None:
         pass
 
 
-_bridge_streamlit_secrets()
-
-client = Anthropic()
+@lru_cache(maxsize=1)
+def get_client() -> Anthropic:
+    """Only configure an API connection when an online grade is requested."""
+    _bridge_streamlit_secrets()
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        raise RuntimeError("ANTHROPIC_API_KEY is required for automatic grading")
+    return Anthropic()
 
 
 def response_text(response) -> str:

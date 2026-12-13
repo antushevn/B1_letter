@@ -11,7 +11,7 @@ from ..common.llm import (
     FEEDBACK_LANGUAGES,
     GRADING_EFFORT,
     PICTURE_MODEL,
-    client,
+    get_client,
     extract_json,
     response_text,
 )
@@ -69,7 +69,7 @@ def check_description(state: PictureState) -> dict:
         (PICTURES_DIR / state["picture_file"]).read_bytes()
     ).decode("utf-8")
 
-    response = client.messages.create(
+    response = get_client().messages.create(
         model=PICTURE_MODEL,
         max_tokens=4096,
         output_config={"effort": GRADING_EFFORT},

@@ -8,6 +8,7 @@ has already mastered in drills sink to the bottom.
 """
 
 import random
+import re
 
 from ..common import storage
 from .content import all_exercises, load_topics
@@ -36,22 +37,27 @@ def normalise_gap(answer: str) -> str:
 def check_exercise(exercise: dict, answer) -> bool:
     """Deterministic check. `answer` is an option index for "mc", a string for
     "gap". Gap answers are forgiving: punctuation is ignored, and extra words
-    are fine as long as they are copied from the sentence itself (a learner
-    typing "den Mann" where the gap is only "den" is still correct)."""
+    are fine if they match the words immediately surrounding the gap, in order."""
     if exercise["type"] == "mc":
         return answer == exercise["answer"]
 
-    given = normalise_gap(str(answer))
-    prompt_words = set(normalise_gap(exercise["prompt"]).split())
+    given = normalise_gap(str(answer)).split()
+    before = after = []
+    # Trailing parenthetical text is a hint, not part of the target sentence.
+    prompt = re.sub(r"(?:\s*\([^()]*\)\s*)+$", "", exercise["prompt"])
+    parts = re.split(r"_{3,}(?:\s+_{3,})*", prompt)
+    if len(parts) == 2:
+        before, after = (normalise_gap(part).split() for part in parts)
     for accepted in exercise["accepted"]:
-        accepted = normalise_gap(accepted)
-        if given == accepted:
-            return True
-        # Strip surrounding words the learner copied from the prompt and see
-        # if the accepted answer is what remains, in order.
-        extra = [w for w in given.split() if w not in prompt_words]
-        if " ".join(extra) == accepted:
-            return True
+        words = normalise_gap(accepted).split()
+        if not words:
+            continue
+        for offset in range(len(given) - len(words) + 1):
+            left, right = given[:offset], given[offset + len(words):]
+            if (given[offset:offset + len(words)] == words
+                    and (not left or before[-len(left):] == left)
+                    and (not right or after[:len(right)] == right)):
+                return True
     return False
 
 

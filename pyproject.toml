@@ -1,6 +1,6 @@
 [project]
 name = "b1-letter"
-version = "0.4.8"
+version = "0.5.0"
 requires-python = ">=3.12"
 dependencies = [
     "langgraph>=0.2",

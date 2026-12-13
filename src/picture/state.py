@@ -1,6 +1,6 @@
 from typing import TypedDict
 
-from ..letter.state import Error
+from ..common.assessment import Error
 
 
 class PictureCriterionScores(TypedDict):

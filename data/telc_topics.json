@@ -1,0 +1,182 @@
+[
+  {
+    "id": "hilfe",
+    "family": "health",
+    "title": "Erste-Hilfe-Kurs",
+    "intro": "Sie haben sich für einen Erste-Hilfe-Kurs angemeldet.",
+    "incoming": "Guten Tag,\nleider fällt unser Kurs am Samstag aus. Stattdessen können Sie am Mittwoch um 18 Uhr oder nächsten Samstag um 9 Uhr teilnehmen. Bitte geben Sie uns kurz Bescheid.\nFreundliche Grüße\nLena Weber",
+    "instruction": "Antworten Sie Frau Weber.",
+    "register": "semiformal",
+    "points": [
+      "Warum Sie den Kurs machen möchten",
+      "Welchen Ersatztermin Sie wählen",
+      "Was Sie zum Kurs mitbringen sollen",
+      "Bis wann Sie die Teilnahmebescheinigung brauchen"
+    ]
+  },
+  {
+    "id": "schicht",
+    "family": "work",
+    "title": "Schicht tauschen",
+    "intro": "Ihre Kollegin Maria bittet Sie um Hilfe.",
+    "incoming": "Hallo,\nkannst du am Freitag meine Frühschicht übernehmen? Ich muss mit meinem Sohn zu einem Termin. Dafür könnte ich nächste Woche eine deiner Schichten machen.\nLiebe Grüße\nMaria",
+    "instruction": "Antworten Sie Maria.",
+    "register": "informal",
+    "points": [
+      "Was Sie von Marias Vorschlag halten",
+      "Welche Schicht Sie nächste Woche tauschen könnten",
+      "Welche Aufgabe am Freitag noch offen ist",
+      "Wie Sie den Tausch mit der Arbeit absprechen wollen"
+    ]
+  },
+  {
+    "id": "rucksack",
+    "family": "travel",
+    "title": "Ein Rucksack im Zug",
+    "intro": "Sie haben einen Rucksack im Zug vergessen und eine Anfrage geschickt.",
+    "incoming": "Guten Tag,\nwir haben Ihre Nachricht erhalten. Hier sind heute zwei Rucksäcke abgegeben worden. Für die Suche brauchen wir noch ein paar Informationen. Bei einem Treffer können Sie den Rucksack bei uns abholen.\nBeste Grüße\nJonas Klein, Fundbüro",
+    "instruction": "Antworten Sie Herrn Klein.",
+    "register": "semiformal",
+    "points": [
+      "Mit welchem Zug Sie unterwegs waren",
+      "Wie Ihr Rucksack aussieht",
+      "Was sich im Rucksack befindet",
+      "Wann Sie zur Abholung kommen könnten"
+    ]
+  },
+  {
+    "id": "lauf",
+    "family": "club",
+    "title": "Hilfe beim Stadtlauf",
+    "intro": "Ihr Freund Emil organisiert einen Stadtlauf.",
+    "incoming": "Hallo,\nam Sonntag findet wieder unser Stadtlauf statt. Uns fehlen noch Leute am Getränkestand und beim Aufbau. Hättest du Lust, mitzumachen? Am Donnerstag besprechen wir den Ablauf.\nViele Grüße\nEmil",
+    "instruction": "Antworten Sie Emil.",
+    "register": "informal",
+    "points": [
+      "Bei welcher Aufgabe Sie mithelfen möchten",
+      "Wann Sie am Sonntag Zeit haben",
+      "Welche Erfahrung Sie mit ähnlichen Veranstaltungen haben",
+      "Was Sie über das Treffen am Donnerstag wissen möchten"
+    ]
+  },
+  {
+    "id": "arzt",
+    "family": "health",
+    "title": "Ein neuer Termin",
+    "intro": "Ihre Arztpraxis schreibt Ihnen wegen eines Termins.",
+    "incoming": "Guten Tag,\nwir müssen Ihren Vorsorgetermin leider verschieben. Am Dienstagvormittag und am Donnerstagnachmittag hätten wir noch freie Termine. Melden Sie sich bitte kurz bei uns.\nFreundliche Grüße\nPraxis am Park",
+    "instruction": "Antworten Sie der Praxis.",
+    "register": "semiformal",
+    "points": [
+      "Welcher Termin Ihnen besser passt und warum",
+      "Ob Sie Unterlagen mitbringen sollen",
+      "Wie man Sie bei einer weiteren Änderung erreicht",
+      "Welche Frage Sie zum Ablauf haben"
+    ]
+  },
+  {
+    "id": "garten",
+    "family": "neighborhood",
+    "title": "Ein Nachmittag im Gemeinschaftsgarten",
+    "intro": "Ihre Nachbarin Nora plant einen gemeinsamen Gartentag.",
+    "incoming": "Hallo,\nwir wollen am Samstag im Gemeinschaftsgarten neue Beete anlegen. Danach essen wir zusammen. Wenn es regnet, können wir uns im Gemeinschaftsraum treffen. Bist du dabei?\nLiebe Grüße\nNora",
+    "instruction": "Antworten Sie Nora.",
+    "register": "informal",
+    "points": [
+      "Warum Sie mitmachen möchten oder nicht",
+      "Was Sie für die Gartenarbeit mitbringen können",
+      "Was Sie für das gemeinsame Essen vorschlagen",
+      "Was Sie bei Regen stattdessen tun könnten"
+    ]
+  },
+  {
+    "id": "bibliothek",
+    "family": "community",
+    "title": "Eine Veranstaltung in der Bibliothek",
+    "intro": "Sie haben der Bibliothek angeboten, bei einem Lesenachmittag zu helfen.",
+    "incoming": "Guten Tag,\nvielen Dank für Ihr Angebot. Wir suchen am Freitag Unterstützung beim Vorlesen oder beim Basteln mit Kindern. Teilen Sie uns gern mit, was Sie übernehmen möchten.\nFreundliche Grüße\nSandra Vogt, Stadtbibliothek",
+    "instruction": "Antworten Sie Frau Vogt.",
+    "register": "semiformal",
+    "points": [
+      "Welche Aufgabe Sie gern übernehmen würden",
+      "Wann Sie am Freitag Zeit haben",
+      "Welche Erfahrung Sie mit Kindern haben",
+      "Welche Materialien die Bibliothek bereitstellt"
+    ]
+  },
+  {
+    "id": "besuch",
+    "family": "family",
+    "title": "Besuch am Wochenende",
+    "intro": "Ihre Cousine Lea möchte Sie besuchen.",
+    "incoming": "Hallo,\nich bin übernächstes Wochenende in deiner Stadt. Könnte ich bei dir übernachten? Am Samstag würde ich gern etwas mit dir unternehmen, aber am Abend muss ich schon zum Bahnhof.\nLiebe Grüße\nLea",
+    "instruction": "Antworten Sie Lea.",
+    "register": "informal",
+    "points": [
+      "Ob Lea bei Ihnen übernachten kann",
+      "Was Sie am Samstag unternehmen könnten",
+      "Wie Lea am besten zu Ihnen kommt",
+      "Wann Sie gemeinsam zum Bahnhof aufbrechen sollten"
+    ]
+  },
+  {
+    "id": "fahrrad",
+    "family": "service",
+    "title": "Das Fahrrad ist noch nicht fertig",
+    "intro": "Ihre Werkstatt meldet sich wegen Ihrer Reparatur.",
+    "incoming": "Guten Tag,\ndas Ersatzteil für Ihr Fahrrad ist noch nicht da. Wir können das Rad deshalb erst nächste Woche fertigstellen. Bis dahin hätten wir ein Leihrad für Sie.\nBeste Grüße\nBen Wagner, Fahrradwerkstatt",
+    "instruction": "Antworten Sie Herrn Wagner.",
+    "register": "semiformal",
+    "points": [
+      "Wofür Sie das Fahrrad bald brauchen",
+      "Ob Sie das Leihrad nehmen möchten",
+      "Welche Frage Sie zu den Kosten haben",
+      "Wie und wann die Werkstatt Sie informieren soll"
+    ]
+  },
+  {
+    "id": "ausflug",
+    "family": "travel",
+    "title": "Ein Ausflug mit Freunden",
+    "intro": "Ihr Freund Oskar möchte einen Ausflug organisieren.",
+    "incoming": "Hallo,\nwie wäre es mit einem Ausflug am Sonntag? Wir könnten an den See fahren oder eine kleine Wanderung machen. Ich habe kein Auto, aber vielleicht finden wir eine Verbindung.\nViele Grüße\nOskar",
+    "instruction": "Antworten Sie Oskar.",
+    "register": "informal",
+    "points": [
+      "Welches Ziel Sie bevorzugen und warum",
+      "Wie Sie dorthin fahren könnten",
+      "Was Sie für unterwegs einpacken möchten",
+      "Wo und wann Sie sich treffen wollen"
+    ]
+  },
+  {
+    "id": "umzug",
+    "family": "neighborhood",
+    "title": "Ein Termin für die Wohnungsübergabe",
+    "intro": "Ihre Hausverwaltung hat Sie wegen der Schlüsselübergabe angeschrieben.",
+    "incoming": "Guten Tag,\nfür die Übergabe Ihrer neuen Wohnung können wir Ihnen Montag um 10 Uhr oder Dienstag um 16 Uhr anbieten. Bitte teilen Sie uns mit, welcher Termin gut passt.\nViele Grüße\nEva Winter, Hausverwaltung",
+    "instruction": "Antworten Sie Frau Winter.",
+    "register": "semiformal",
+    "points": [
+      "Welchen Termin Sie wählen",
+      "Wer bei der Übergabe dabei sein wird",
+      "Was Sie vor der Übergabe noch wissen möchten",
+      "Wann Sie voraussichtlich einziehen"
+    ]
+  },
+  {
+    "id": "projekt",
+    "family": "work",
+    "title": "Eine Präsentation vorbereiten",
+    "intro": "Ihr Kollege Jan schreibt Ihnen über ein Teamtreffen.",
+    "incoming": "Hallo,\nwir sollen am Mittwoch im Team zeigen, wie unser neues System funktioniert. Ich kann die Folien vorbereiten, bin aber am Dienstag nicht im Büro. Könntest du einen Teil übernehmen?\nViele Grüße\nJan",
+    "instruction": "Antworten Sie Jan.",
+    "register": "informal",
+    "points": [
+      "Welchen Teil Sie übernehmen möchten",
+      "Was Jan Ihnen dafür schicken soll",
+      "Wann Sie zusammen üben können",
+      "Welche Frage Sie dem Team stellen wollen"
+    ]
+  }
+]
