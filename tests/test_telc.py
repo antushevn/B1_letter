@@ -27,13 +27,14 @@ class ScoringTests(unittest.TestCase):
 
     def test_deck_has_no_repeats(self):
         tasks = load_tasks()
-        self.assertEqual(len(tasks), 20)
-        official = [t for t in tasks if t["source_kind"] == "official_link"]
-        self.assertEqual(len(official), 2)
-        original = [t for t in tasks if t["source_kind"] == "original"]
-        self.assertEqual(len(original), 18)
-        self.assertTrue(all(60 <= len(t["incoming"].split()) <= 125 for t in original))
-        self.assertEqual(sum(t["register"] == "informal" for t in original), 9)
+        self.assertEqual(len(tasks), 18)
+        for task in tasks:
+            self.assertEqual(task["source_kind"], "original")
+            lines = task["incoming"].splitlines()
+            self.assertIn(lines[0], {"Hallo,", "Guten Tag,"})
+            self.assertGreaterEqual(len(lines), 4)  # greeting, body, closing, sender
+            self.assertTrue(60 <= len(task["incoming"].split()) <= 125)
+        self.assertEqual(sum(t["register"] == "informal" for t in tasks), 9)
         self.assertEqual({t["register"] for t in tasks}, {"informal", "semiformal"})
         for seed in range(25):
             remaining, previous, drawn = [], None, []
@@ -43,9 +44,6 @@ class ScoringTests(unittest.TestCase):
                 drawn.append(task["id"])
                 previous = task["id"]
             self.assertEqual(len(set(drawn)), len(tasks))
-            self.assertEqual(set(drawn[:2]), {t["id"] for t in official})
-            self.assertTrue(all(t["source_kind"] == "original"
-                                for t in tasks if t["id"] in drawn[2:]))
             self.assertNotEqual(next_task(tasks, remaining, previous, rng)[0]["id"], previous)
 
     def test_resume_deck_from_completed_tasks(self):
@@ -60,7 +58,6 @@ class ScoringTests(unittest.TestCase):
         self.assertEqual(previous, first["id"])
         second, _ = next_task(tasks, remaining, previous, rng=random.Random(2))
         self.assertNotEqual(second["id"], first["id"])
-        self.assertEqual(second["source_kind"], "official_link")
         remaining, previous = resume_deck(tasks, [{"task_id": x} for x in ids])
         self.assertEqual(remaining, ids)
         self.assertEqual(previous, ids[-1])
@@ -97,9 +94,8 @@ class ScoringTests(unittest.TestCase):
 
 
 class AppTests(unittest.TestCase):
-    def test_completed_official_tasks_continue_to_inline_practice(self):
-        official = [t for t in load_tasks() if t["source_kind"] == "official_link"]
-        history = [{"module": "letter", "task_id": t["id"]} for t in official]
+    def test_retired_summary_in_history_continues_to_full_letter(self):
+        history = [{"module": "letter", "task_id": "official-bamf-archival-2"}]
         with patch("src.common.storage.load_attempts", return_value=history) as load:
             at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"),
                                    default_timeout=20).run()
@@ -130,7 +126,7 @@ class AppTests(unittest.TestCase):
             self.assertFalse(at.exception)
             task = at.session_state["telc_practice"]["task"]
             old_task = task["id"]
-            self.assertEqual(task["source_kind"], "official_link")
+            self.assertEqual(task["source_kind"], "original")
             self.assertFalse(at.get("link_button"))
             at.button(key="telc_skip").click().run()
             self.assertNotEqual(old_task, at.session_state["telc_practice"]["task"]["id"])

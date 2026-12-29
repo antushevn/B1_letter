@@ -1,41 +1,5 @@
 [
   {
-    "id": "official-telc-2021-1",
-    "family": "travel",
-    "title": "Übungstest 1 (telc)",
-    "register": "informal",
-    "intro": "Zusammenfassung für die Bewertung: Eine Freundin namens Marianne plant einen Besuch in Ihrem Heimatland.",
-    "incoming": "Marianne hat die Einladung angenommen und kennt das Land bisher nicht. Sie erkundigt sich nach einem geeigneten Reisezeitraum und möchte wissen, was vor der Abreise zu beachten ist. Sie verträgt sehr heißes Wetter nicht gut.",
-    "instruction": "Antworten Sie auf die Aufgabe im Originaldokument.",
-    "points": [
-      "Gemeinsame Unternehmungen während des Besuchs",
-      "Empfehlung eines Reisezeitraums",
-      "Rat zur passenden Garderobe",
-      "Hinweise für die Vorbereitung der Reise"
-    ],
-    "source_kind": "official_link",
-    "source_label": "telc · Übungstest 1 (2021), Heft S. 17 / PDF S. 19",
-    "source_url": "https://shop.telc.net/media/catalog/product/file/2/0/20201225_5061-b00-010301_web.pdf#page=19"
-  },
-  {
-    "id": "official-bamf-archival-2",
-    "family": "learning",
-    "title": "Übungssatz 2 (BAMF, Archiv)",
-    "register": "semiformal",
-    "intro": "Zusammenfassung für die Bewertung: Sie haben den Deutschkurs beendet und suchen Rat bei Ihrer ehemaligen Lehrerin Irmgard Gärtner.",
-    "incoming": "Die Lehrerin antwortet auf Ihre Anfrage und möchte mehr über Ihre Ziele und Lernwünsche erfahren. Sie fragt nach beruflichen Gründen für weiteres Deutschlernen, nach Unterricht oder Lernen zu Hause sowie danach, welche Lernmittel Sie bevorzugen. Anschließend möchte sie Ihnen eine passende Empfehlung machen.",
-    "instruction": "Antworten Sie auf die Aufgabe im Originaldokument.",
-    "points": [
-      "Persönliche berufliche Ziele",
-      "Aktuelle Neuigkeiten aus Ihrem Leben",
-      "Motivation, weiterhin Deutsch zu lernen",
-      "Bevorzugte Lernmethoden"
-    ],
-    "source_kind": "official_link",
-    "source_label": "BAMF · Zertifikat Deutsch, Übungssatz 2 (Archiv, PDF S. 22)",
-    "source_url": "https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Integrationskurse/Kurstraeger/uebungssatz-pruefung-zertifikat-deutsch-pdf.pdf?__blob=publicationFile&v=5#page=22"
-  },
-  {
     "id": "parkfest",
     "family": "community",
     "title": "Ein Fest im Viertel",

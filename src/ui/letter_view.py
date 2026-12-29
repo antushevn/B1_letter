@@ -5,7 +5,7 @@ import time
 import streamlit as st
 
 from ..common import storage
-from ..letter.telc import CRITERIA, DURATION_SECONDS, MAX_POINTS, SOURCE, load_tasks, next_task, resume_deck
+from ..letter.telc import CRITERIA, DURATION_SECONDS, MAX_POINTS, load_tasks, next_task, resume_deck
 from ..letter.telc_grader import auto_grade
 from .widgets import render_assessment
 
@@ -18,11 +18,8 @@ LABELS = {
         "wrong_situation": "Тема подходит, но ситуация понята неверно", "off_topic": "Не по теме",
         "error": "Не удалось проверить письмо. Текст остался на странице. Попробуйте ещё раз.",
         "tips": "Необязательные варианты (без штрафа)", "covered": "Есть ответ", "missing": "Не раскрыто",
-        "source": "Официальный пробный тест и критерии",
         "original": "Тренировочное задание · сгенерировано по формату telc, не официальное",
-        "official": "Официальное экзаменационное задание · краткий пересказ",
-        "official_instruction": "Напиши ответ адресату и раскрой все четыре пункта.",
-        "summary_notice": "Проверка по кратко переформулированному содержанию оригинального задания.",
+        "official": "Официальное пробное задание",
     },
     "de": {
         "intro": "30 Minuten · eine Antwort per E-Mail · vier Leitpunkte",
@@ -32,11 +29,8 @@ LABELS = {
         "wrong_situation": "Thema getroffen, Situation verfehlt", "off_topic": "Thema verfehlt",
         "error": "Die KI-Bewertung ist fehlgeschlagen. Dein Text ist noch da. Versuche es erneut.",
         "tips": "Optionale Stilvarianten (ohne Abzug)", "covered": "Bearbeitet", "missing": "Nicht bearbeitet",
-        "source": "Offizieller Übungstest mit Kriterien",
         "original": "KI-erstellte Übungsaufgabe im telc-Format · keine Originalprüfungsaufgabe",
-        "official": "Offizielle Prüfungsaufgabe · kurz zusammengefasst",
-        "official_instruction": "Antworte der Person und gehe auf alle vier Punkte ein.",
-        "summary_notice": "Die Bewertung nutzt eine sinngemäße Zusammenfassung der Originalaufgabe.",
+        "official": "Aufgabe aus einem offiziellen Übungstest",
     },
     "en": {
         "intro": "30 minutes · one email reply · four points",
@@ -46,11 +40,8 @@ LABELS = {
         "wrong_situation": "Right topic, wrong situation", "off_topic": "Off topic",
         "error": "Could not obtain an AI rating. Your text is still here. Please try again.",
         "tips": "Optional alternatives (not penalized)", "covered": "Covered", "missing": "Not covered",
-        "source": "Official practice test and criteria",
         "original": "AI-authored practice scenario in telc format · not an official exam item",
-        "official": "Official exam task · paraphrased summary",
-        "official_instruction": "Reply to the sender and cover all four points.",
-        "summary_notice": "Grading uses a paraphrased summary of the original task.",
+        "official": "Official practice test task",
     },
 }
 
@@ -87,15 +78,7 @@ def _timer(started, expired):
 
 def _task_view(T, labels, task):
     st.subheader(T["task"])
-    if task.get("source_kind") == "official_link":
-        st.caption(labels["official"])
-        st.write(task["intro"])
-        st.markdown(task["incoming"].replace("\n", "  \n"))
-        st.write(labels["official_instruction"])
-        for point in task["points"]:
-            st.markdown(f"- {point}")
-        return
-    st.caption(labels["original"])
+    st.caption(labels["official"] if task.get("source_kind") == "official_link" else labels["original"])
     st.write(task["intro"])
     st.markdown(task["incoming"].replace("\n", "  \n"))
     st.write(task["instruction"])
@@ -117,8 +100,6 @@ def _save(practice, result):
 def _assessment(T, labels, result, task):
     points = f"{result['telc_points']} / {MAX_POINTS}"
     st.caption(labels["notice"])
-    if task.get("source_kind") == "official_link":
-        st.caption(labels["summary_notice"])
     render_assessment(T, {**result, "score": points}, CRITERIA, T["letter_criterion_labels"],
                       T["missing"], show_error_weight=False)
     for key in CRITERIA[1:]:
@@ -152,7 +133,6 @@ def render(T):
     labels = LABELS.get(st.session_state.language, LABELS["en"])
     st.header("telc Deutsch B1 · Schreiben")
     st.caption(labels["intro"])
-    st.markdown(f"[{labels['source']}]({SOURCE})")
     practice = st.session_state.get(STATE)
     if practice is None:
         if st.button(T["start_button"], type="primary", key="telc_start"):
