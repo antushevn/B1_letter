@@ -1,182 +1,326 @@
 [
   {
-    "id": "hilfe",
-    "family": "health",
-    "title": "Erste-Hilfe-Kurs",
-    "intro": "Sie haben sich für einen Erste-Hilfe-Kurs angemeldet.",
-    "incoming": "Guten Tag,\nleider fällt unser Kurs am Samstag aus. Stattdessen können Sie am Mittwoch um 18 Uhr oder nächsten Samstag um 9 Uhr teilnehmen. Bitte geben Sie uns kurz Bescheid.\nFreundliche Grüße\nLena Weber",
-    "instruction": "Antworten Sie Frau Weber.",
-    "register": "semiformal",
-    "points": [
-      "Warum Sie den Kurs machen möchten",
-      "Welchen Ersatztermin Sie wählen",
-      "Was Sie zum Kurs mitbringen sollen",
-      "Bis wann Sie die Teilnahmebescheinigung brauchen"
-    ]
-  },
-  {
-    "id": "schicht",
-    "family": "work",
-    "title": "Schicht tauschen",
-    "intro": "Ihre Kollegin Maria bittet Sie um Hilfe.",
-    "incoming": "Hallo,\nkannst du am Freitag meine Frühschicht übernehmen? Ich muss mit meinem Sohn zu einem Termin. Dafür könnte ich nächste Woche eine deiner Schichten machen.\nLiebe Grüße\nMaria",
-    "instruction": "Antworten Sie Maria.",
-    "register": "informal",
-    "points": [
-      "Was Sie von Marias Vorschlag halten",
-      "Welche Schicht Sie nächste Woche tauschen könnten",
-      "Welche Aufgabe am Freitag noch offen ist",
-      "Wie Sie den Tausch mit der Arbeit absprechen wollen"
-    ]
-  },
-  {
-    "id": "rucksack",
+    "id": "official-telc-2021-1",
     "family": "travel",
-    "title": "Ein Rucksack im Zug",
-    "intro": "Sie haben einen Rucksack im Zug vergessen und eine Anfrage geschickt.",
-    "incoming": "Guten Tag,\nwir haben Ihre Nachricht erhalten. Hier sind heute zwei Rucksäcke abgegeben worden. Für die Suche brauchen wir noch ein paar Informationen. Bei einem Treffer können Sie den Rucksack bei uns abholen.\nBeste Grüße\nJonas Klein, Fundbüro",
-    "instruction": "Antworten Sie Herrn Klein.",
-    "register": "semiformal",
-    "points": [
-      "Mit welchem Zug Sie unterwegs waren",
-      "Wie Ihr Rucksack aussieht",
-      "Was sich im Rucksack befindet",
-      "Wann Sie zur Abholung kommen könnten"
-    ]
-  },
-  {
-    "id": "lauf",
-    "family": "club",
-    "title": "Hilfe beim Stadtlauf",
-    "intro": "Ihr Freund Emil organisiert einen Stadtlauf.",
-    "incoming": "Hallo,\nam Sonntag findet wieder unser Stadtlauf statt. Uns fehlen noch Leute am Getränkestand und beim Aufbau. Hättest du Lust, mitzumachen? Am Donnerstag besprechen wir den Ablauf.\nViele Grüße\nEmil",
-    "instruction": "Antworten Sie Emil.",
+    "title": "Übungstest 1 (telc)",
     "register": "informal",
+    "intro": "Zusammenfassung für die Bewertung: Eine Freundin namens Marianne plant einen Besuch in Ihrem Heimatland.",
+    "incoming": "Marianne hat die Einladung angenommen und kennt das Land bisher nicht. Sie erkundigt sich nach einem geeigneten Reisezeitraum und möchte wissen, was vor der Abreise zu beachten ist. Sie verträgt sehr heißes Wetter nicht gut.",
+    "instruction": "Antworten Sie auf die Aufgabe im Originaldokument.",
     "points": [
-      "Bei welcher Aufgabe Sie mithelfen möchten",
-      "Wann Sie am Sonntag Zeit haben",
-      "Welche Erfahrung Sie mit ähnlichen Veranstaltungen haben",
-      "Was Sie über das Treffen am Donnerstag wissen möchten"
-    ]
+      "Gemeinsame Unternehmungen während des Besuchs",
+      "Empfehlung eines Reisezeitraums",
+      "Rat zur passenden Garderobe",
+      "Hinweise für die Vorbereitung der Reise"
+    ],
+    "source_kind": "official_link",
+    "source_label": "telc · Übungstest 1 (2021), Heft S. 17 / PDF S. 19",
+    "source_url": "https://shop.telc.net/media/catalog/product/file/2/0/20201225_5061-b00-010301_web.pdf#page=19"
   },
   {
-    "id": "arzt",
-    "family": "health",
-    "title": "Ein neuer Termin",
-    "intro": "Ihre Arztpraxis schreibt Ihnen wegen eines Termins.",
-    "incoming": "Guten Tag,\nwir müssen Ihren Vorsorgetermin leider verschieben. Am Dienstagvormittag und am Donnerstagnachmittag hätten wir noch freie Termine. Melden Sie sich bitte kurz bei uns.\nFreundliche Grüße\nPraxis am Park",
-    "instruction": "Antworten Sie der Praxis.",
+    "id": "official-bamf-archival-2",
+    "family": "learning",
+    "title": "Übungssatz 2 (BAMF, Archiv)",
     "register": "semiformal",
+    "intro": "Zusammenfassung für die Bewertung: Sie haben den Deutschkurs beendet und suchen Rat bei Ihrer ehemaligen Lehrerin Irmgard Gärtner.",
+    "incoming": "Die Lehrerin antwortet auf Ihre Anfrage und möchte mehr über Ihre Ziele und Lernwünsche erfahren. Sie fragt nach beruflichen Gründen für weiteres Deutschlernen, nach Unterricht oder Lernen zu Hause sowie danach, welche Lernmittel Sie bevorzugen. Anschließend möchte sie Ihnen eine passende Empfehlung machen.",
+    "instruction": "Antworten Sie auf die Aufgabe im Originaldokument.",
     "points": [
-      "Welcher Termin Ihnen besser passt und warum",
-      "Ob Sie Unterlagen mitbringen sollen",
-      "Wie man Sie bei einer weiteren Änderung erreicht",
-      "Welche Frage Sie zum Ablauf haben"
-    ]
+      "Persönliche berufliche Ziele",
+      "Aktuelle Neuigkeiten aus Ihrem Leben",
+      "Motivation, weiterhin Deutsch zu lernen",
+      "Bevorzugte Lernmethoden"
+    ],
+    "source_kind": "official_link",
+    "source_label": "BAMF · Zertifikat Deutsch, Übungssatz 2 (Archiv, PDF S. 22)",
+    "source_url": "https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Integrationskurse/Kurstraeger/uebungssatz-pruefung-zertifikat-deutsch-pdf.pdf?__blob=publicationFile&v=5#page=22"
   },
   {
-    "id": "garten",
-    "family": "neighborhood",
-    "title": "Ein Nachmittag im Gemeinschaftsgarten",
-    "intro": "Ihre Nachbarin Nora plant einen gemeinsamen Gartentag.",
-    "incoming": "Hallo,\nwir wollen am Samstag im Gemeinschaftsgarten neue Beete anlegen. Danach essen wir zusammen. Wenn es regnet, können wir uns im Gemeinschaftsraum treffen. Bist du dabei?\nLiebe Grüße\nNora",
-    "instruction": "Antworten Sie Nora.",
-    "register": "informal",
-    "points": [
-      "Warum Sie mitmachen möchten oder nicht",
-      "Was Sie für die Gartenarbeit mitbringen können",
-      "Was Sie für das gemeinsame Essen vorschlagen",
-      "Was Sie bei Regen stattdessen tun könnten"
-    ]
-  },
-  {
-    "id": "bibliothek",
+    "id": "parkfest",
     "family": "community",
-    "title": "Eine Veranstaltung in der Bibliothek",
-    "intro": "Sie haben der Bibliothek angeboten, bei einem Lesenachmittag zu helfen.",
-    "incoming": "Guten Tag,\nvielen Dank für Ihr Angebot. Wir suchen am Freitag Unterstützung beim Vorlesen oder beim Basteln mit Kindern. Teilen Sie uns gern mit, was Sie übernehmen möchten.\nFreundliche Grüße\nSandra Vogt, Stadtbibliothek",
-    "instruction": "Antworten Sie Frau Vogt.",
-    "register": "semiformal",
-    "points": [
-      "Welche Aufgabe Sie gern übernehmen würden",
-      "Wann Sie am Freitag Zeit haben",
-      "Welche Erfahrung Sie mit Kindern haben",
-      "Welche Materialien die Bibliothek bereitstellt"
-    ]
-  },
-  {
-    "id": "besuch",
-    "family": "family",
-    "title": "Besuch am Wochenende",
-    "intro": "Ihre Cousine Lea möchte Sie besuchen.",
-    "incoming": "Hallo,\nich bin übernächstes Wochenende in deiner Stadt. Könnte ich bei dir übernachten? Am Samstag würde ich gern etwas mit dir unternehmen, aber am Abend muss ich schon zum Bahnhof.\nLiebe Grüße\nLea",
-    "instruction": "Antworten Sie Lea.",
+    "title": "Ein Fest im Viertel",
     "register": "informal",
+    "intro": "Ihr Bekannter Daniel hilft bei einem Fest in seiner Nachbarschaft. Er schreibt Ihnen.",
+    "incoming": "Hallo,\nunser Straßenfest findet dieses Jahr im Park hinter der Schule statt. Weil es dort keinen Strom gibt, müssen wir auf warmes Essen verzichten. Ich kümmere mich um das Programm am Nachmittag und könnte noch Hilfe gebrauchen. Übrigens hat mir Jana erzählt, dass du seit Kurzem wieder in der Nähe arbeitest. Hast du Zeit, unsere Pläne mit mir zu besprechen?\nViele Grüße\nDaniel",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
     "points": [
-      "Ob Lea bei Ihnen übernachten kann",
-      "Was Sie am Samstag unternehmen könnten",
-      "Wie Lea am besten zu Ihnen kommt",
-      "Wann Sie gemeinsam zum Bahnhof aufbrechen sollten"
-    ]
+      "Eine Idee für das Nachmittagsprogramm",
+      "Was sich bei Ihrer Arbeit verändert hat",
+      "Wie Sie zur Verpflegung beitragen könnten",
+      "Wann Sie sich zur Vorbereitung treffen können"
+    ],
+    "source_kind": "original"
   },
   {
-    "id": "fahrrad",
-    "family": "service",
-    "title": "Das Fahrrad ist noch nicht fertig",
-    "intro": "Ihre Werkstatt meldet sich wegen Ihrer Reparatur.",
-    "incoming": "Guten Tag,\ndas Ersatzteil für Ihr Fahrrad ist noch nicht da. Wir können das Rad deshalb erst nächste Woche fertigstellen. Bis dahin hätten wir ein Leihrad für Sie.\nBeste Grüße\nBen Wagner, Fahrradwerkstatt",
-    "instruction": "Antworten Sie Herrn Wagner.",
-    "register": "semiformal",
-    "points": [
-      "Wofür Sie das Fahrrad bald brauchen",
-      "Ob Sie das Leihrad nehmen möchten",
-      "Welche Frage Sie zu den Kosten haben",
-      "Wie und wann die Werkstatt Sie informieren soll"
-    ]
-  },
-  {
-    "id": "ausflug",
-    "family": "travel",
-    "title": "Ein Ausflug mit Freunden",
-    "intro": "Ihr Freund Oskar möchte einen Ausflug organisieren.",
-    "incoming": "Hallo,\nwie wäre es mit einem Ausflug am Sonntag? Wir könnten an den See fahren oder eine kleine Wanderung machen. Ich habe kein Auto, aber vielleicht finden wir eine Verbindung.\nViele Grüße\nOskar",
-    "instruction": "Antworten Sie Oskar.",
+    "id": "sprachpartner",
+    "family": "learning",
+    "title": "Sprachen im Alltag",
     "register": "informal",
+    "intro": "Ihre Freundin Selin hat mit dem Lernen einer neuen Sprache begonnen und schreibt Ihnen.",
+    "incoming": "Hallo,\nseit drei Monaten lerne ich Spanisch, weil ich im Herbst bei meiner Schwester in Valencia Urlaub machen möchte. Die Übungen im Kurs machen mir keine Probleme, aber sobald ich etwas sagen soll, fallen mir die Wörter nicht mehr ein. Eine Teilnehmerin hat vorgeschlagen, dass wir uns zusätzlich einmal pro Woche treffen. Leider wohnt sie ziemlich weit weg. Du hast doch auch schon eine Fremdsprache gelernt und sicher ein paar Tipps für mich. Wie geht es dir eigentlich? Wir haben schon lange nicht mehr telefoniert.\nLiebe Grüße\nSelin",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
     "points": [
-      "Welches Ziel Sie bevorzugen und warum",
-      "Wie Sie dorthin fahren könnten",
-      "Was Sie für unterwegs einpacken möchten",
-      "Wo und wann Sie sich treffen wollen"
-    ]
+      "Ihre eigenen Erfahrungen beim Sprachenlernen",
+      "Eine Idee zum Sprechtraining",
+      "Was Sie von dem Vorschlag der anderen Teilnehmerin halten",
+      "Neuigkeiten aus Ihrem Alltag"
+    ],
+    "source_kind": "original"
   },
   {
-    "id": "umzug",
+    "id": "kinderbibliothek",
+    "family": "community",
+    "title": "Ein Angebot der Stadtbibliothek",
+    "register": "semiformal",
+    "intro": "Sie haben sich bei einer Veranstaltung der Bibliothek über eine ehrenamtliche Mitarbeit informiert.",
+    "incoming": "Guten Tag,\nes freut uns, dass Sie sich für unsere Arbeit interessieren. Wir möchten ab dem nächsten Monat einmal pro Woche einen Nachmittag anbieten, an dem Kinder selbst Bücher auswählen und gemeinsam lesen. Dafür brauchen wir noch jemanden, der Geduld hat und gerne mit Kindern arbeitet. Am Anfang wird immer eine erfahrene Mitarbeiterin dabei sein. Allerdings steht noch nicht fest, an welchem Wochentag der Nachmittag stattfinden soll. Wenn Sie weiterhin Interesse haben, würden wir uns über eine kurze Nachricht von Ihnen freuen.\nMit freundlichen Grüßen\nNina Werner\nStadtbibliothek",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
+    "points": [
+      "Ihre Erfahrungen mit Kindern oder Büchern",
+      "An welchen Tagen Sie Zeit haben",
+      "Warum Sie sich für die Mitarbeit interessieren",
+      "Eine Frage zu Ihrer künftigen Aufgabe"
+    ],
+    "source_kind": "original"
+  },
+  {
+    "id": "nachbarschaft",
     "family": "neighborhood",
-    "title": "Ein Termin für die Wohnungsübergabe",
-    "intro": "Ihre Hausverwaltung hat Sie wegen der Schlüsselübergabe angeschrieben.",
-    "incoming": "Guten Tag,\nfür die Übergabe Ihrer neuen Wohnung können wir Ihnen Montag um 10 Uhr oder Dienstag um 16 Uhr anbieten. Bitte teilen Sie uns mit, welcher Termin gut passt.\nViele Grüße\nEva Winter, Hausverwaltung",
-    "instruction": "Antworten Sie Frau Winter.",
-    "register": "semiformal",
+    "title": "Eine neue Nachbarin",
+    "register": "informal",
+    "intro": "Eine Bekannte, Lisa, ist in eine neue Wohnung gezogen. Sie meldet sich bei Ihnen.",
+    "incoming": "Hallo,\nendlich sind die letzten Kartons ausgepackt! Die Wohnung ist kleiner als meine alte, dafür kann ich jetzt zu Fuß zur Arbeit gehen. Das einzige Problem ist, dass ich hier noch niemanden kenne. Am Wochenende möchte ich vielleicht die Nachbarn zu einem kleinen Frühstück einladen, aber ich weiß nicht, ob das eine gute Idee ist. Leider habe ich auch noch keinen richtigen Esstisch. In meinem alten Haus haben wir manchmal gemeinsam gegessen; das hat mir sehr gefallen. Du bist doch letztes Jahr umgezogen. Wie hast du damals Leute kennengelernt? Vielleicht kannst du mich demnächst mal besuchen. Wenn du möchtest, zeige ich dir auch die Gegend.\nBis bald\nLisa",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
     "points": [
-      "Welchen Termin Sie wählen",
-      "Wer bei der Übergabe dabei sein wird",
-      "Was Sie vor der Übergabe noch wissen möchten",
-      "Wann Sie voraussichtlich einziehen"
-    ]
+      "Ihre Erfahrungen nach dem Umzug",
+      "Ein Vorschlag für den Kontakt zu den Nachbarn",
+      "Was Sie an Lisas neuer Wohnsituation gut finden",
+      "Ein konkreter Besuchsvorschlag"
+    ],
+    "source_kind": "original"
   },
   {
-    "id": "projekt",
-    "family": "work",
-    "title": "Eine Präsentation vorbereiten",
-    "intro": "Ihr Kollege Jan schreibt Ihnen über ein Teamtreffen.",
-    "incoming": "Hallo,\nwir sollen am Mittwoch im Team zeigen, wie unser neues System funktioniert. Ich kann die Folien vorbereiten, bin aber am Dienstag nicht im Büro. Könntest du einen Teil übernehmen?\nViele Grüße\nJan",
-    "instruction": "Antworten Sie Jan.",
-    "register": "informal",
+    "id": "kursort",
+    "family": "learning",
+    "title": "Änderung beim Abendkurs",
+    "register": "semiformal",
+    "intro": "Sie besuchen einen Abendkurs an einer Volkshochschule. Der Kursleiter meldet sich.",
+    "incoming": "Guten Tag,\nwegen der Renovierung unseres Unterrichtsraums können die nächsten drei Kurstermine dort nicht stattfinden. Wir könnten den Raum einer anderen Schule benutzen oder den Kurs online fortsetzen. Die Kurszeiten würden zunächst gleich bleiben. Die Materialien stellen wir in beiden Fällen digital zur Verfügung. Bevor ich entscheide, würde ich gerne von Ihnen hören, welche Lösung für Sie infrage kommt.\nFreundliche Grüße\nHerr Berger",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
     "points": [
-      "Welchen Teil Sie übernehmen möchten",
-      "Was Jan Ihnen dafür schicken soll",
-      "Wann Sie zusammen üben können",
-      "Welche Frage Sie dem Team stellen wollen"
-    ]
+      "Welche Möglichkeit Sie bevorzugen und warum",
+      "Eine Schwierigkeit, die bei der anderen Möglichkeit entstehen könnte",
+      "Ob die bisherigen Kurszeiten für Sie passen",
+      "Eine Frage zu den Unterrichtsmaterialien"
+    ],
+    "source_kind": "original"
+  },
+  {
+    "id": "radgruppe",
+    "family": "leisure",
+    "title": "Mit einer Fahrradgruppe unterwegs",
+    "register": "informal",
+    "intro": "Ihr Freund Timo organisiert eine gemeinsame Radtour mit einigen Bekannten.",
+    "incoming": "Hallo,\nam nächsten Sonntag wollen wir zum ersten Mal eine längere Fahrradtour machen. Die Strecke führt an einem Fluss entlang und ist ungefähr 45 Kilometer lang. Unterwegs möchten wir in einem kleinen Ort Pause machen, aber das einzige Café dort öffnet erst am Mittag. Mein Bruder würde gern mitfahren, obwohl er schon lange keinen Sport mehr gemacht hat. Ich weiß nicht, ob die Strecke für ihn zu lang ist. Hast du noch Lust, mitzukommen? Wir können den Plan natürlich noch ändern.\nViele Grüße\nTimo",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
+    "points": [
+      "Was Sie von der geplanten Tour halten",
+      "Ein Vorschlag für Timos Bruder",
+      "Wie Sie die Pause organisieren würden",
+      "Was Sie selbst für die Fahrt brauchen"
+    ],
+    "source_kind": "original"
+  },
+  {
+    "id": "vereinsraum",
+    "family": "club",
+    "title": "Neue Zeiten im Sportverein",
+    "register": "semiformal",
+    "intro": "Sie sind Mitglied eines Sportvereins. Die Verantwortliche des Vereins schreibt Ihnen.",
+    "incoming": "Guten Tag,\nseit einiger Zeit kommen zu unserem Training am Mittwoch immer weniger Mitglieder. Einige haben uns gesagt, dass sie um 18 Uhr noch arbeiten müssen, andere finden den Termin eigentlich sehr passend. Wir hätten die Möglichkeit, die Halle am Freitag etwas später zu nutzen. Für den neuen Termin müssten wir allerdings auf den kleinen Raum ausweichen. Bevor wir etwas ändern, möchten wir wissen, wie zufrieden unsere Mitglieder mit dem bisherigen Training sind und welche Wünsche sie für die nächste Saison haben.\nMit freundlichen Grüßen\nKarla Peters",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
+    "points": [
+      "Ihre Meinung über das bisherige Training",
+      "Welcher Termin für Sie günstiger wäre",
+      "Worauf bei einem kleineren Raum geachtet werden sollte",
+      "Ein Wunsch für die nächste Saison"
+    ],
+    "source_kind": "original"
+  },
+  {
+    "id": "geburtstag",
+    "family": "family",
+    "title": "Eine Geburtstagsüberraschung",
+    "register": "informal",
+    "intro": "Ihr Freund Alex möchte für seine Mutter eine Geburtstagsfeier organisieren.",
+    "incoming": "Hallo,\nmeine Mutter wird im nächsten Monat sechzig. Eigentlich möchte sie ihren Geburtstag nicht groß feiern, aber ich glaube, sie würde sich freuen, wenn ein paar alte Freunde vorbeikommen. Ich habe bereits ein Lokal gefunden, in dem wir einen kleinen Raum bekommen könnten. Da wir dort keine eigene Musik spielen dürfen, bin ich aber noch nicht ganz sicher. Vielleicht wäre ein Nachmittag zu Hause doch besser. Du kennst meine Mutter ja auch schon lange. Was meinst du? Ich möchte diesmal nicht wieder alles am letzten Tag vorbereiten.\nLiebe Grüße\nAlex",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
+    "points": [
+      "Wo Sie feiern würden und warum",
+      "Eine passende Überraschung für seine Mutter",
+      "Woran Sie sich bei früheren Treffen mit ihr erinnern",
+      "Wobei Sie Alex vor der Feier helfen könnten"
+    ],
+    "source_kind": "original"
+  },
+  {
+    "id": "geschenk",
+    "family": "service",
+    "title": "Ein Einkauf für einen besonderen Anlass",
+    "register": "semiformal",
+    "intro": "Sie haben in einem kleinen Geschäft ein Geschenk bestellt. Der Verkäufer antwortet Ihnen.",
+    "incoming": "Guten Tag,\nleider hat unser Lieferant den Termin geändert. Ihre Bestellung kommt erst in zehn Tagen an. Wir können Ihnen sofort ein ähnliches Modell in einer anderen Farbe anbieten, das sogar etwas günstiger ist. Da Sie erwähnt haben, dass es ein Geschenk sein soll, möchte ich Sie rechtzeitig informieren. Bitte teilen Sie mir mit, wie wir vorgehen sollen.\nFreundliche Grüße\nMartin Keller",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
+    "points": [
+      "Für welchen Anlass Sie das Geschenk benötigen",
+      "Wie Sie über das Ersatzangebot entscheiden",
+      "Was für Sie bei dem Geschenk wichtig ist",
+      "Eine Frage zur Abholung oder Lieferung"
+    ],
+    "source_kind": "original"
+  },
+  {
+    "id": "umweltaktion",
+    "family": "environment",
+    "title": "Ein Tag ohne Müll",
+    "register": "informal",
+    "intro": "Ihre Bekannte Hanna berichtet von einer Aktion in ihrem Stadtteil.",
+    "incoming": "Hallo,\nbei uns wird im nächsten Monat zum ersten Mal ein Aktionstag zum Thema Müll organisiert. Morgens wollen wir gemeinsam am Fluss aufräumen und danach gibt es ein Treffen im Jugendzentrum. Dort sollen die Leute Dinge tauschen können, die sie zu Hause nicht mehr brauchen. Ich würde gerne mitmachen, weiß aber noch nicht, ob ich am Samstag frei bekomme. Du hast doch vor einiger Zeit erzählt, dass ihr in eurem Haus versucht, weniger Müll zu produzieren. Vielleicht hast du noch eine Idee für den Aktionstag.\nViele Grüße\nHanna",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
+    "points": [
+      "Was Sie bei sich zu Hause gegen Müll unternehmen",
+      "Eine Meinung zum Tausch von gebrauchten Dingen",
+      "Was bei der Aktion am Fluss zu beachten wäre",
+      "Wie Sie Hanna unterstützen könnten"
+    ],
+    "source_kind": "original"
+  },
+  {
+    "id": "urlaubspension",
+    "family": "travel",
+    "title": "Eine Änderung vor der Reise",
+    "register": "semiformal",
+    "intro": "Für Ihren Urlaub haben Sie in einer kleinen Pension ein Zimmer reserviert.",
+    "incoming": "Guten Tag,\nwir freuen uns, Sie bald bei uns begrüßen zu dürfen. Allerdings werden während Ihrer ersten beiden Urlaubstage Arbeiten an der Straße vor unserem Haus durchgeführt. Gäste, die mit dem Auto anreisen, können deshalb nur auf dem Parkplatz am Bahnhof parken. Von dort können wir Sie gerne abholen. Außerdem ist unser Frühstücksraum wegen einer Reparatur zurzeit nur am Wochenende geöffnet. In der Woche bieten wir Ihnen stattdessen einen Frühstückskorb an. Sie können ihn morgens an der Rezeption abholen und bei schönem Wetter im Garten essen. Melden Sie sich bitte, wenn sich durch diese Änderungen etwas an Ihren Reiseplänen ändert. Wir möchten, dass Sie Ihren Urlaub trotz der Arbeiten genießen können.\nMit freundlichen Grüßen\nSabine Roth",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
+    "points": [
+      "Wie und wann Sie anreisen werden",
+      "Was Sie vom geänderten Frühstücksangebot halten",
+      "Warum Sie diese Unterkunft gewählt haben",
+      "Eine Frage zum Ablauf bei der Ankunft"
+    ],
+    "source_kind": "original"
+  },
+  {
+    "id": "heimatbesuch",
+    "family": "family",
+    "title": "Ein gemeinsames Wochenende",
+    "register": "informal",
+    "intro": "Ihre Cousine Farah schreibt Ihnen, weil Sie sich lange nicht gesehen haben.",
+    "incoming": "Hallo,\nim Frühjahr könnte ich endlich wieder ein paar Tage in unserer alten Heimatstadt verbringen. Ich würde gern mit dir an die Orte gehen, an denen wir früher viel Zeit verbracht haben. Meine Kinder kommen vielleicht mit, aber sie kennen die Stadt noch gar nicht. Gibt es dort inzwischen viel Neues? Ich freue mich schon darauf, dich zu sehen!\nLiebe Grüße\nFarah",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
+    "points": [
+      "Welche Erinnerungen Sie an früher haben",
+      "Ein Ort, den die Kinder kennenlernen sollten",
+      "Was sich in der Stadt geändert hat",
+      "Wann Sie Zeit für das Treffen haben"
+    ],
+    "source_kind": "original"
+  },
+  {
+    "id": "arbeitspraktikum",
+    "family": "work",
+    "title": "Ein Praktikum im Betrieb",
+    "register": "semiformal",
+    "intro": "Sie haben sich nach einem Praktikumsplatz erkundigt. Die zuständige Mitarbeiterin antwortet.",
+    "incoming": "Guten Tag,\nvielen Dank für Ihre Nachricht. In unserer Firma können wir in den nächsten Monaten wieder Praktikantinnen und Praktikanten aufnehmen. Normalerweise lernen sie zuerst unsere Arbeit im Büro kennen und begleiten später auch einige Außentermine. Bei Interesse können sie nach einiger Zeit auch selbst eine kleine Aufgabe übernehmen. In der ersten Woche ist immer jemand aus dem Team da, der ihnen alles erklärt. Da nicht alle Mitarbeiter Englisch sprechen, wäre es gut, wenn Sie sich auf Deutsch verständigen könnten. Wir würden Sie gerne kennenlernen, bevor wir Ihnen einen Platz anbieten. Bitte schreiben Sie mir etwas über sich und Ihre Vorstellungen. Ein kurzes persönliches Gespräch ist auch online möglich.\nMit freundlichen Grüßen\nClaudia Zimmermann",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
+    "points": [
+      "Was Sie beruflich lernen möchten",
+      "Ihre bisherigen Erfahrungen mit der deutschen Sprache",
+      "Warum Sie sich für diesen Betrieb interessieren",
+      "Ein Terminvorschlag für das Gespräch"
+    ],
+    "source_kind": "original"
+  },
+  {
+    "id": "kochen",
+    "family": "health",
+    "title": "Ein Kochabend",
+    "register": "informal",
+    "intro": "Ihr Freund Lukas schreibt Ihnen über einen gemeinsamen Abend mit Freunden.",
+    "incoming": "Hallo,\nich habe Lust, mal wieder alle zu einem Kochabend einzuladen. Seit ich öfter von zu Hause arbeite, esse ich meistens nur schnell etwas allein und möchte wieder mehr selbst kochen. Es wäre schön, wenn wir diesmal ein neues Gericht ausprobieren. Anna hat mir allerdings erzählt, dass sie seit einiger Zeit bestimmte Lebensmittel nicht mehr essen darf. Ich möchte nicht, dass sie sich beim Essen ausgeschlossen fühlt. Du kochst doch gern und kennst sicher ein paar geeignete Gerichte. Könntest du mir bei der Planung helfen?\nBis bald\nLukas",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
+    "points": [
+      "Was Sie von seiner Idee halten",
+      "Wie Anna beim Essen berücksichtigt werden könnte",
+      "Ihre Erfahrungen oder Gewohnheiten beim Kochen",
+      "Was für die Vorbereitung noch zu organisieren ist"
+    ],
+    "source_kind": "original"
+  },
+  {
+    "id": "ferienkurs",
+    "family": "learning",
+    "title": "Ein Kurs in den Ferien",
+    "register": "semiformal",
+    "intro": "Sie interessieren sich für einen Fotokurs in den Sommerferien und haben eine Anfrage geschickt.",
+    "incoming": "Guten Tag,\nunser Fotokurs im Juli ist fast ausgebucht, im August haben wir jedoch noch einige freie Plätze. Der Kurs richtet sich vor allem an Personen, die bisher nur mit dem Handy fotografiert haben. Man muss keine eigene Kamera besitzen, denn wir können Geräte zur Verfügung stellen. Ein Teil des Unterrichts findet draußen statt. Wenn das Wetter schlecht ist, arbeiten wir im Kursraum mit den Bildern weiter. Bevor wir Ihnen einen Platz reservieren, möchten wir wissen, was Sie schon können und was Sie besonders interessiert.\nFreundliche Grüße\nEmilia Hoffmann",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
+    "points": [
+      "Was Sie im Kurs lernen möchten",
+      "Ihre Erfahrungen mit dem Fotografieren",
+      "Wann Sie den Kurs besuchen könnten",
+      "Eine Frage zur Benutzung der Geräte"
+    ],
+    "source_kind": "original"
+  },
+  {
+    "id": "kollegin",
+    "family": "work",
+    "title": "Eine Kollegin zieht weg",
+    "register": "informal",
+    "intro": "Ihre ehemalige Kollegin Eva hat Ihnen geschrieben, nachdem Sie einige Monate nichts voneinander gehört haben.",
+    "incoming": "Hallo,\nich habe letzte Woche erfahren, dass ich ab Februar in einer anderen Filiale arbeiten werde. Die Stelle gefällt mir, allerdings bedeutet das, dass ich wahrscheinlich in eine neue Stadt ziehen muss. Zum Glück kenne ich dort schon eine Person aus meiner Ausbildung. Sie hat angeboten, mich bei der Wohnungssuche zu unterstützen, ist aber selbst oft unterwegs. Deshalb werde ich erst einmal in einem kleinen Zimmer wohnen und mir in Ruhe die Stadt ansehen. Trotzdem mache ich mir Gedanken darüber, wie ich Beruf und Freizeit unter einen Hut bekommen werde. Ich erinnere mich, dass du auch einmal deinen Arbeitsplatz gewechselt hast. Vielleicht kannst du mir erzählen, wie das für dich war. Ich würde dich gern vorher noch treffen.\nLiebe Grüße\nEva",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
+    "points": [
+      "Was Sie von Evas beruflicher Veränderung halten",
+      "Ihre eigenen Erfahrungen mit Veränderungen im Beruf",
+      "Ein Rat für den Alltag in der neuen Stadt",
+      "Eine Idee für ein Treffen vor dem Umzug"
+    ],
+    "source_kind": "original"
+  },
+  {
+    "id": "hausgemeinschaft",
+    "family": "neighborhood",
+    "title": "Ein Raum für alle Hausbewohner",
+    "register": "semiformal",
+    "intro": "Ihre Hausverwaltung informiert Sie über einen Vorschlag für die Hausgemeinschaft.",
+    "incoming": "Guten Tag,\nim Erdgeschoss unseres Hauses ist seit Kurzem ein Raum frei, der bisher als Abstellraum genutzt wurde. Einige Bewohner haben vorgeschlagen, daraus einen Gemeinschaftsraum zu machen. Dort könnte man sich treffen, gemeinsam arbeiten oder gelegentlich etwas feiern. Allerdings müssten wir zuerst klären, wie die Reinigung organisiert wird und zu welchen Zeiten der Raum benutzt werden darf. Bevor wir über den Vorschlag entscheiden, möchten wir auch diejenigen fragen, die bisher wenig Kontakt zu ihren Nachbarn haben. Ihre Meinung ist uns wichtig.\nMit freundlichen Grüßen\nFrau Köhler",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
+    "points": [
+      "Wie Sie die Idee finden und warum",
+      "Wofür Sie den Raum nutzen würden",
+      "Ein Vorschlag für die Reinigung oder die Nutzungszeiten",
+      "Wie sich mehr Bewohner beteiligen könnten"
+    ],
+    "source_kind": "original"
+  },
+  {
+    "id": "ehrenamt",
+    "family": "community",
+    "title": "Hilfe für neue Einwohner",
+    "register": "semiformal",
+    "intro": "Sie haben sich für ein Projekt gemeldet, das neu zugezogenen Menschen bei der Orientierung hilft.",
+    "incoming": "Guten Tag,\nin unserem Projekt treffen sich Menschen, die schon länger in der Stadt leben, mit Menschen, die gerade erst angekommen sind. Manchmal braucht jemand Hilfe, um herauszufinden, wie die öffentlichen Verkehrsmittel funktionieren oder wo es günstige Freizeitangebote gibt. Es geht nicht darum, alle Probleme für andere zu lösen, sondern gemeinsam etwas zu unternehmen. Für den Beginn organisieren wir ein Treffen, bei dem sich alle kennenlernen können. Da Sie uns bereits geschrieben haben, würden wir gerne wissen, welche Erfahrungen und Interessen Sie mitbringen.\nMit freundlichen Grüßen\nSofia Brandt",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
+    "points": [
+      "Warum Sie sich bei dem Projekt gemeldet haben",
+      "Was Ihnen beim Ankommen an einem neuen Ort geholfen hat",
+      "Welche gemeinsame Unternehmung Sie vorschlagen würden",
+      "Wie oft Sie sich beteiligen könnten"
+    ],
+    "source_kind": "original"
   }
 ]

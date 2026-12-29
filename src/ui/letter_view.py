@@ -5,7 +5,7 @@ import time
 import streamlit as st
 
 from ..common import storage
-from ..letter.telc import CRITERIA, DURATION_SECONDS, MAX_POINTS, SOURCE, load_tasks, next_task
+from ..letter.telc import CRITERIA, DURATION_SECONDS, MAX_POINTS, SOURCE, load_tasks, next_task, resume_deck
 from ..letter.telc_grader import auto_grade
 from .widgets import render_assessment
 
@@ -19,6 +19,10 @@ LABELS = {
         "error": "Не удалось проверить письмо. Текст остался на странице. Попробуйте ещё раз.",
         "tips": "Необязательные варианты (без штрафа)", "covered": "Есть ответ", "missing": "Не раскрыто",
         "source": "Официальный пробный тест и критерии",
+        "original": "Тренировочное задание · сгенерировано по формату telc, не официальное",
+        "official": "Официальный материал · открой оригинальное задание",
+        "external": "Прочти задание в PDF по ссылке ниже и напиши ответ здесь. Таймер уже запущен.",
+        "summary_notice": "Проверка по кратко переформулированному содержанию оригинального задания.",
     },
     "de": {
         "intro": "30 Minuten · eine Antwort per E-Mail · vier Leitpunkte",
@@ -29,6 +33,10 @@ LABELS = {
         "error": "Die KI-Bewertung ist fehlgeschlagen. Dein Text ist noch da. Versuche es erneut.",
         "tips": "Optionale Stilvarianten (ohne Abzug)", "covered": "Bearbeitet", "missing": "Nicht bearbeitet",
         "source": "Offizieller Übungstest mit Kriterien",
+        "original": "KI-erstellte Übungsaufgabe im telc-Format · keine Originalprüfungsaufgabe",
+        "official": "Offizielles Material · Originalaufgabe öffnen",
+        "external": "Lies die Aufgabe im verlinkten PDF und schreibe deine Antwort hier. Die Zeit läuft bereits.",
+        "summary_notice": "Die Bewertung nutzt eine sinngemäße Zusammenfassung der Originalaufgabe.",
     },
     "en": {
         "intro": "30 minutes · one email reply · four points",
@@ -39,6 +47,10 @@ LABELS = {
         "error": "Could not obtain an AI rating. Your text is still here. Please try again.",
         "tips": "Optional alternatives (not penalized)", "covered": "Covered", "missing": "Not covered",
         "source": "Official practice test and criteria",
+        "original": "AI-authored practice scenario in telc format · not an official exam item",
+        "official": "Official material · open the original task",
+        "external": "Read the task in the linked PDF and write your answer here. The timer has started.",
+        "summary_notice": "Grading uses a paraphrased summary of the original task.",
     },
 }
 
@@ -47,8 +59,17 @@ DECK = "telc_deck"
 
 
 def _start():
-    deck = st.session_state.get(DECK, {})
-    task, remaining = next_task(load_tasks(), deck.get("remaining", []), deck.get("previous"))
+    tasks = load_tasks()
+    deck = st.session_state.get(DECK)
+    if deck is None:
+        # Resume across browser sessions from completed letters when available.
+        # History is read-only here; an unavailable backend must not block practice.
+        try:
+            remaining, previous = resume_deck(tasks, storage.load_attempts(module="letter"))
+        except Exception:
+            remaining, previous = [], None
+        deck = {"remaining": remaining, "previous": previous}
+    task, remaining = next_task(tasks, deck.get("remaining", []), deck.get("previous"))
     st.session_state[DECK] = {"remaining": remaining, "previous": task["id"],
                               "serial": deck.get("serial", 0) + 1}
     st.session_state[STATE] = {
@@ -64,10 +85,16 @@ def _timer(started, expired):
         st.warning(expired)
 
 
-def _task_view(T, task):
+def _task_view(T, labels, task):
     st.subheader(T["task"])
+    if task.get("source_kind") == "official_link":
+        st.caption(labels["official"])
+        st.write(labels["external"])
+        st.link_button(task["source_label"], task["source_url"])
+        return
+    st.caption(labels["original"])
     st.write(task["intro"])
-    st.text(task["incoming"])
+    st.markdown(task["incoming"].replace("\n", "  \n"))
     st.write(task["instruction"])
     for point in task["points"]:
         st.markdown(f"- {point}")
@@ -87,6 +114,8 @@ def _save(practice, result):
 def _assessment(T, labels, result, task):
     points = f"{result['telc_points']} / {MAX_POINTS}"
     st.caption(labels["notice"])
+    if task.get("source_kind") == "official_link":
+        st.caption(labels["summary_notice"])
     render_assessment(T, {**result, "score": points}, CRITERIA, T["letter_criterion_labels"],
                       T["missing"], show_error_weight=False)
     for key in CRITERIA[1:]:
@@ -130,7 +159,7 @@ def render(T):
 
     task = practice["task"]
     key = st.session_state[DECK]["serial"]
-    _task_view(T, task)
+    _task_view(T, labels, task)
     if practice["letter"] is None:
         _timer(practice["started"], labels["expired"])
         letter = st.text_area(T["letter_label"], height=320, key=f"telc_letter_{key}")

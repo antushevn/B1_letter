@@ -4,6 +4,7 @@ import json
 import random
 from functools import lru_cache
 from pathlib import Path
+from urllib.parse import urlparse
 
 RUBRIC = "telc-deutsch-b1-v1"
 DURATION_SECONDS = 30 * 60
@@ -30,20 +31,51 @@ def load_tasks() -> tuple[dict, ...]:
             raise ValueError("A telc B1 task needs four Leitpunkte")
         if len(set(points)) != 4:
             raise ValueError("Leitpunkte must be distinct")
+        kind = task.get("source_kind")
+        if kind not in {"official_link", "original"}:
+            raise ValueError("Invalid task provenance")
+        if kind == "official_link":
+            url = urlparse(task.get("source_url", ""))
+            if (url.scheme != "https" or url.hostname not in {"shop.telc.net", "www.bamf.de"}
+                    or not isinstance(task.get("source_label"), str) or not task["source_label"].strip()):
+                raise ValueError("Official link requires a verified source label and URL")
         seen.add(task["id"])
     if not tasks:
         raise ValueError("The telc task bank is empty")
     return tuple(tasks)
 
 
+def resume_deck(tasks, attempts):
+    """Resume a deck using completed letters in chronological history.
+
+    Legacy task IDs are ignored, as are exercises from other modules.
+    When all current tasks have been completed, begin another cycle.
+    """
+    ids = {task["id"] for task in tasks}
+    completed = set()
+    previous = None
+    for attempt in attempts:
+        if attempt.get("module", "letter") != "letter":
+            continue
+        task_id = attempt.get("task_id")
+        if not isinstance(task_id, str) or task_id not in ids:
+            continue
+        completed.add(task_id)
+        previous = task_id
+        if completed == ids:
+            completed.clear()
+    return [task["id"] for task in tasks if task["id"] not in completed], previous
+
+
 def next_task(tasks, remaining, previous_id=None, rng=random):
-    """Shuffle without replacement; avoid consecutive scenarios of the same family."""
+    """Draw source-linked tasks first, then original practice without repetition."""
     pool = {t["id"]: t for t in tasks}
     available = [pool[i] for i in remaining if i in pool] or list(tasks)
+    prioritized = [t for t in available if t.get("source_kind") == "official_link"] or available
     last_family = pool.get(previous_id, {}).get("family")
-    choices = ([t for t in available if t["family"] != last_family and t["id"] != previous_id]
-               or [t for t in available if t["id"] != previous_id]
-               or available)
+    choices = ([t for t in prioritized if t["family"] != last_family and t["id"] != previous_id]
+               or [t for t in prioritized if t["id"] != previous_id]
+               or prioritized)
     task = rng.choice(choices)
     return task, [t["id"] for t in available if t["id"] != task["id"]]
 

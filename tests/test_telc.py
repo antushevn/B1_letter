@@ -6,7 +6,7 @@ from unittest.mock import patch
 from streamlit.testing.v1 import AppTest
 
 from src.grammar.logic import check_exercise
-from src.letter.telc import load_tasks, next_task, score
+from src.letter.telc import load_tasks, next_task, resume_deck, score
 from src.letter.telc_grader import parse_assessment
 
 
@@ -27,7 +27,13 @@ class ScoringTests(unittest.TestCase):
 
     def test_deck_has_no_repeats(self):
         tasks = load_tasks()
-        self.assertEqual(len(tasks), 12)
+        self.assertEqual(len(tasks), 20)
+        official = [t for t in tasks if t["source_kind"] == "official_link"]
+        self.assertEqual(len(official), 2)
+        original = [t for t in tasks if t["source_kind"] == "original"]
+        self.assertEqual(len(original), 18)
+        self.assertTrue(all(60 <= len(t["incoming"].split()) <= 125 for t in original))
+        self.assertEqual(sum(t["register"] == "informal" for t in original), 9)
         self.assertEqual({t["register"] for t in tasks}, {"informal", "semiformal"})
         for seed in range(25):
             remaining, previous, drawn = [], None, []
@@ -37,7 +43,30 @@ class ScoringTests(unittest.TestCase):
                 drawn.append(task["id"])
                 previous = task["id"]
             self.assertEqual(len(set(drawn)), len(tasks))
+            self.assertEqual(set(drawn[:2]), {t["id"] for t in official})
+            self.assertTrue(all(t["source_kind"] == "original"
+                                for t in tasks if t["id"] in drawn[2:]))
             self.assertNotEqual(next_task(tasks, remaining, previous, rng)[0]["id"], previous)
+
+    def test_resume_deck_from_completed_tasks(self):
+        tasks = load_tasks()
+        ids = [t["id"] for t in tasks]
+        first, rest = next_task(tasks, [], rng=random.Random(1))
+        remaining, previous = resume_deck(tasks, [
+            {"task_id": "legacy"}, {"task_id": first["id"]},
+            {"task_id": first["id"]}, {},
+        ])
+        self.assertEqual(set(remaining), set(rest))
+        self.assertEqual(previous, first["id"])
+        second, _ = next_task(tasks, remaining, previous, rng=random.Random(2))
+        self.assertNotEqual(second["id"], first["id"])
+        self.assertEqual(second["source_kind"], "official_link")
+        remaining, previous = resume_deck(tasks, [{"task_id": x} for x in ids])
+        self.assertEqual(remaining, ids)
+        self.assertEqual(previous, ids[-1])
+        remaining, previous = resume_deck(tasks, [{"task_id": x} for x in ids + [ids[0]]])
+        self.assertEqual(remaining, ids[1:])
+        self.assertEqual(previous, ids[0])
 
     def test_grammar_word_order(self):
         ex = {"type": "gap", "prompt": "Ich lerne Deutsch, weil ich in Deutschland ___. (arbeiten)",
@@ -68,8 +97,26 @@ class ScoringTests(unittest.TestCase):
 
 
 class AppTests(unittest.TestCase):
+    def test_completed_official_tasks_continue_to_inline_practice(self):
+        official = [t for t in load_tasks() if t["source_kind"] == "official_link"]
+        history = [{"module": "letter", "task_id": t["id"]} for t in official]
+        with patch("src.common.storage.load_attempts", return_value=history) as load:
+            at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"),
+                                   default_timeout=20).run()
+            at.button(key="telc_start").click().run()
+            self.assertFalse(at.exception)
+            task = at.session_state["telc_practice"]["task"]
+            self.assertEqual(task["source_kind"], "original")
+            self.assertTrue(any(task["incoming"].splitlines()[0] in item.value
+                                for item in at.markdown))
+            for point in task["points"]:
+                self.assertTrue(any(point in item.value for item in at.markdown))
+            self.assertFalse(at.get("link_button"))
+            self.assertFalse(at.radio)
+            load.assert_called_once_with(module="letter")
+
     def test_ai_grading_retries_same_reply_and_saves_once(self):
-        with patch("src.common.storage.save_attempt") as save, patch(
+        with patch("src.common.storage.load_attempts", return_value=[]), patch("src.common.storage.save_attempt") as save, patch(
             "src.ui.letter_view.auto_grade"
         ) as grade:
             grade.side_effect = [
@@ -81,7 +128,11 @@ class AppTests(unittest.TestCase):
             self.assertFalse(at.exception)
             at.button(key="telc_start").click().run()
             self.assertFalse(at.exception)
-            old_task = at.session_state["telc_practice"]["task"]["id"]
+            task = at.session_state["telc_practice"]["task"]
+            old_task = task["id"]
+            self.assertEqual(task["source_kind"], "official_link")
+            self.assertEqual(len(at.get("link_button")), 1)
+            self.assertEqual(at.get("link_button")[0].proto.url, task["source_url"])
             at.button(key="telc_skip").click().run()
             self.assertNotEqual(old_task, at.session_state["telc_practice"]["task"]["id"])
             self.assertTrue(at.button(key="telc_finish").disabled)
