@@ -27,14 +27,16 @@ class ScoringTests(unittest.TestCase):
 
     def test_deck_has_no_repeats(self):
         tasks = load_tasks()
-        self.assertEqual(len(tasks), 18)
-        for task in tasks:
+        self.assertEqual(len(tasks), 19)
+        practice = [t for t in tasks if t["source_kind"] == "original"]
+        self.assertEqual(len(practice), 18)
+        for task in practice:
             self.assertEqual(task["source_kind"], "original")
             lines = task["incoming"].splitlines()
             self.assertIn(lines[0], {"Hallo,", "Guten Tag,"})
             self.assertGreaterEqual(len(lines), 4)  # greeting, body, closing, sender
             self.assertTrue(60 <= len(task["incoming"].split()) <= 125)
-        self.assertEqual(sum(t["register"] == "informal" for t in tasks), 9)
+        self.assertEqual(sum(t["register"] == "informal" for t in practice), 9)
         self.assertEqual({t["register"] for t in tasks}, {"informal", "semiformal"})
         for seed in range(25):
             remaining, previous, drawn = [], None, []
@@ -102,9 +104,9 @@ class AppTests(unittest.TestCase):
             at.button(key="telc_start").click().run()
             self.assertFalse(at.exception)
             task = at.session_state["telc_practice"]["task"]
-            self.assertEqual(task["source_kind"], "original")
-            self.assertTrue(any(task["incoming"].splitlines()[0] in item.value
-                                for item in at.markdown))
+            self.assertEqual(task["source_kind"], "official_link")
+            self.assertTrue(task["incoming"].endswith("Herzliche Grüße\nMarianne"))
+            self.assertTrue(any(item.value.split() == task["incoming"].split() for item in at.markdown))
             for point in task["points"]:
                 self.assertTrue(any(point in item.value for item in at.markdown))
             self.assertFalse(at.get("link_button"))
@@ -126,7 +128,7 @@ class AppTests(unittest.TestCase):
             self.assertFalse(at.exception)
             task = at.session_state["telc_practice"]["task"]
             old_task = task["id"]
-            self.assertEqual(task["source_kind"], "original")
+            self.assertEqual(task["source_kind"], "official_link")
             self.assertFalse(at.get("link_button"))
             at.button(key="telc_skip").click().run()
             self.assertNotEqual(old_task, at.session_state["telc_practice"]["task"]["id"])

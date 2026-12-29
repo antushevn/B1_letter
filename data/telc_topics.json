@@ -1,5 +1,24 @@
 [
   {
+    "id": "telc-2021-uebungstest-1-marianne",
+    "family": "travel",
+    "title": "Übungstest 1 (telc) · Marianne",
+    "register": "informal",
+    "intro": "Sie haben von einer Freundin folgende E-Mail erhalten:",
+    "incoming": "Liebe/r __________,\n\ndanke für deine nette Einladung! Ich komme dich sehr gerne besuchen, um dein Land kennenzulernen - wie du weißt, war ich ja noch nie da. Wann wäre die beste Zeit, dich zu besuchen? Ich weiß noch nicht einmal, ob es bei euch im Sommer sehr heiß wird – allzu große Hitze mag ich nämlich nicht so sehr. Und gibt es sonst noch irgendwelche Dinge, die ich wissen sollte, bevor ich diese Reise mache?\n\nBitte schreib mir möglichst bald, damit ich mich gut auf die Reise vorbereiten kann.\n\nHerzliche Grüße\nMarianne",
+    "instruction": "Antworten Sie auf die E-Mail. Schreiben Sie etwas zu allen vier Punkten:",
+    "points": [
+      "welche Ausflüge Sie mit Marianne machen wollen",
+      "was die beste Jahreszeit für die Reise ist",
+      "welche Kleidung sie mitnehmen soll",
+      "wie sie sich am besten auf die Reise vorbereiten kann"
+    ],
+    "writing_hint": "Überlegen Sie sich vor dem Schreiben eine passende Reihenfolge der Punkte, einen passenden Betreff, eine passende Anrede, Einleitung und einen passenden Schluss.",
+    "source_kind": "official_link",
+    "source_label": "telc Deutsch B1 · Übungstest 1 (2021), S. 17",
+    "source_url": "https://shop.telc.net/media/catalog/product/file/2/0/20201225_5061-b00-010301_web.pdf#page=19"
+  },
+  {
     "id": "parkfest",
     "family": "community",
     "title": "Ein Fest im Viertel",

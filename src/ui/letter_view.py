@@ -84,7 +84,7 @@ def _task_view(T, labels, task):
     st.write(task["instruction"])
     for point in task["points"]:
         st.markdown(f"- {point}")
-    st.caption("Wählen Sie eine sinnvolle Reihenfolge. Denken Sie an einen passenden Betreff, "
+    st.caption(task.get("writing_hint") or "Wählen Sie eine sinnvolle Reihenfolge. Denken Sie an einen passenden Betreff, "
                "eine Anrede, eine Einleitung und einen passenden Schluss.")
 
 
