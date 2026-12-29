@@ -323,5 +323,165 @@
       "Wie oft Sie sich beteiligen könnten"
     ],
     "source_kind": "original"
+  },
+  {
+    "id": "katzenbesuch",
+    "family": "neighborhood",
+    "title": "Ein Wochenende mit Momo",
+    "register": "informal",
+    "intro": "Ihre Freundin Nele fährt für zwei Tage weg und bittet Sie um einen Gefallen.",
+    "incoming": "Hallo,\nam Freitag fahre ich zu meiner Schwester. Könntest du bis Sonntag nach meinem Kater Momo sehen? Als ich das letzte Mal weg war, hat er sich den ganzen ersten Tag unter dem Bett versteckt. Das Futter steht in der Küche. Ich habe jetzt ein neues Schloss an der Wohnungstür und würde dir vorher gern zeigen, wie man sie öffnet. Am Donnerstag bin ich ab vier zu Hause.\nLiebe Grüße\nNele",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
+    "points": [
+      "Wann Sie nach Momo sehen könnten",
+      "Wie Sie mit einem scheuen Tier umgehen würden",
+      "Ein Vorschlag für die Schlüsselübergabe",
+      "Was Sie noch über Momo wissen möchten"
+    ],
+    "source_kind": "original"
+  },
+  {
+    "id": "fundbuero",
+    "family": "travel",
+    "title": "Eine Tasche im Zug",
+    "register": "semiformal",
+    "intro": "Sie haben den Verlust Ihrer Tasche gemeldet. Das Fundbüro der Bahn antwortet Ihnen.",
+    "incoming": "Guten Tag,\nnach Ihrer Fahrt am Montag wurden zwei ähnliche Taschen bei uns abgegeben. Damit wir Ihnen die richtige Tasche zurückgeben, brauchen wir eine genauere Beschreibung. Hilfreich wäre auch, wenn Sie uns einen Gegenstand nennen könnten, der ganz unten in der Tasche liegt. Unser Büro am Hauptbahnhof ist werktags bis 16 Uhr geöffnet. Falls Sie nicht selbst vorbeikommen können, suchen wir gemeinsam nach einer anderen Lösung.\nMit freundlichen Grüßen\nPetra Vogt",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
+    "points": [
+      "Mit welchem Zug Sie gefahren sind",
+      "Woran man Ihre Tasche von außen erkennt",
+      "Welcher Gegenstand sich in der Tasche befindet",
+      "Wie Sie die Tasche zurückbekommen möchten"
+    ],
+    "source_kind": "original"
+  },
+  {
+    "id": "schichttausch",
+    "family": "work",
+    "title": "Ein freier Samstag",
+    "register": "informal",
+    "intro": "Ihr Kollege Ben schreibt Ihnen wegen des Dienstplans.",
+    "incoming": "Hallo,\nheute kam endlich der Spielplan für das Fußballturnier meiner Tochter. Ausgerechnet am nächsten Samstag spielt sie zum ersten Mal im Tor, und ich soll bis mittags im Laden stehen. Könntest du meine Frühschicht übernehmen? Ich könnte dafür an einem Abend für dich arbeiten. Den neuen Dienstplan müssen wir bis Mittwoch bei Frau König abgeben. Sag mir bitte auch, wann ich dich im Laden erwische.\nViele Grüße\nBen",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
+    "points": [
+      "Was Sie von Bens Bitte halten",
+      "Ob Sie am Samstag einspringen können und warum",
+      "Welchen Tausch oder welche andere Lösung Sie vorschlagen",
+      "Wie Sie die Änderung mit Frau König klären würden"
+    ],
+    "source_kind": "original"
+  },
+  {
+    "id": "museumskoffer",
+    "family": "learning",
+    "title": "Ein Koffer vom Museum",
+    "register": "semiformal",
+    "intro": "Sie möchten für Ihre Lerngruppe einen Koffer mit historischen Alltagsgegenständen ausleihen. Das Stadtmuseum schreibt Ihnen.",
+    "incoming": "Guten Tag,\nunser Museum verleiht zwei verschiedene Koffer. In einem finden Sie Küchengeräte aus der Zeit Ihrer Großeltern, im anderen Spielsachen von früher. Die Gegenstände darf man anfassen und ausprobieren. Für die Vorbereitung wäre es gut zu wissen, wie alt die Personen in Ihrer Gruppe sind. Normalerweise bekommen wir den Koffer nach drei Tagen zurück. Wenn Sie mehr Zeit brauchen, sagen Sie uns bitte vorher Bescheid.\nFreundliche Grüße\nMurat Yilmaz",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
+    "points": [
+      "Für wen Sie den Koffer ausleihen möchten",
+      "Welchen Koffer Sie wählen und warum",
+      "Was Ihre Gruppe mit einem Gegenstand machen könnte",
+      "Für welchen Zeitraum Sie den Koffer brauchen"
+    ],
+    "source_kind": "original"
+  },
+  {
+    "id": "chorprobe",
+    "family": "leisure",
+    "title": "Zum ersten Mal im Chor",
+    "register": "informal",
+    "intro": "Ihr Freund Luis hat einen Chor gefunden und schreibt Ihnen nach seiner ersten Probe.",
+    "incoming": "Hallo,\ngestern habe ich mich endlich getraut und bin zur Chorprobe gegangen. Beim ersten Lied war ich so leise, dass ich meine eigene Stimme kaum gehört habe. Nach der Pause ging es schon besser. Für das nächste Mal dürfen wir ein Lied mitbringen, das alle kennen. Mir fällt gerade keins ein. Hast du eine Idee? Gäste sind übrigens willkommen. Die Probe ist immer mittwochs, gleich hinter dem Bahnhof.\nBis bald\nLuis",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
+    "points": [
+      "Wie Sie Luis nach der ersten Probe Mut machen würden",
+      "Welche Rolle Musik in Ihrem Alltag spielt",
+      "Ein Lied, das Sie der Gruppe empfehlen, und warum",
+      "Ob Sie einmal mit zur Probe kommen möchten"
+    ],
+    "source_kind": "original"
+  },
+  {
+    "id": "heizungstermin",
+    "family": "neighborhood",
+    "title": "Ein Termin in der Wohnung",
+    "register": "semiformal",
+    "intro": "Sie haben Ihrer Hausverwaltung ein Problem mit der Heizung gemeldet. Eine Mitarbeiterin antwortet.",
+    "incoming": "Guten Tag,\nvielen Dank für Ihre Nachricht. Unser Handwerker ist am Dienstagvormittag in Ihrem Haus und könnte bei Ihnen vorbeikommen. Er möchte vorher wissen, ob die Heizung in der ganzen Wohnung kalt bleibt oder nur in einem Zimmer. Manchmal tritt das Problem auch nur zu bestimmten Tageszeiten auf. Falls Sie am Dienstag arbeiten müssen, können wir einen anderen Termin vereinbaren. Bitte teilen Sie uns mit, wie er Sie am besten erreicht.\nMit freundlichen Grüßen\nAnnette Wolf",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
+    "points": [
+      "In welchem Raum das Problem auftritt",
+      "Was Sie im Laufe des Tages beobachtet haben",
+      "Welcher Termin für Sie möglich ist",
+      "Wie der Handwerker Sie erreichen kann"
+    ],
+    "source_kind": "original"
+  },
+  {
+    "id": "familienalbum",
+    "family": "family",
+    "title": "Wer steht auf dem Foto?",
+    "register": "informal",
+    "intro": "Ihre Cousine Paula hat beim Aufräumen alte Familienfotos gefunden.",
+    "incoming": "Hallo,\nin einer Schublade bei Oma lag ein Umschlag mit alten Fotos. Auf einem davon stehen wir beide vor einem roten Zelt. Weißt du noch, wo das war? Ich würde Oma gern ein kleines Album mit kurzen Geschichten schenken. Leider steht auf den meisten Bildern weder ein Name noch ein Datum. Vielleicht hat bei euch zu Hause noch jemand Fotos von diesem Urlaub. Ich bringe den Umschlag gern mit, wenn wir uns sehen.\nLiebe Grüße\nPaula",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
+    "points": [
+      "Woran Sie sich bei dem Urlaub erinnern",
+      "Was Sie von der Idee mit dem Album halten",
+      "Wer beim Erkennen der Personen helfen könnte",
+      "Wann und wo Sie die Bilder gemeinsam ansehen möchten"
+    ],
+    "source_kind": "original"
+  },
+  {
+    "id": "zeitungsabo",
+    "family": "service",
+    "title": "Die Zeitung fehlt",
+    "register": "semiformal",
+    "intro": "Sie haben sich an den Leserservice Ihrer Lokalzeitung gewandt, weil die Lieferung unzuverlässig ist.",
+    "incoming": "Guten Tag,\nwir möchten klären, warum Ihre Zeitung in letzter Zeit nicht regelmäßig angekommen ist. Können Sie uns sagen, an welchen Tagen sie gefehlt hat? Unsere neue Zustellerin kennt Ihre Straße noch nicht gut. Ein Hinweis, wo sie den richtigen Briefkasten findet, würde ihr helfen. Bis die Lieferung wieder klappt, können Sie die Zeitung am Bildschirm lesen oder die fehlenden Ausgaben auf Papier nachbestellen. Was wäre Ihnen lieber?\nFreundliche Grüße\nJens Sommer",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
+    "points": [
+      "Wann die Zeitung zuletzt gefehlt hat",
+      "Wie die Zustellerin Ihren Briefkasten findet",
+      "Welche Ersatzlösung Sie wählen und warum",
+      "Eine Frage zu Ihrem Abonnement"
+    ],
+    "source_kind": "original"
+  },
+  {
+    "id": "zeltnacht",
+    "family": "travel",
+    "title": "Eine Nacht unter freiem Himmel",
+    "register": "informal",
+    "intro": "Ihre Freundin Malin möchte mit Ihnen zum ersten Mal auf einem Campingplatz übernachten.",
+    "incoming": "Hallo,\nich habe einen kleinen Campingplatz an einem See entdeckt. Man kommt sogar mit dem Bus hin. Ein Zelt kann ich von meinem Bruder bekommen, aber ich habe noch nie eins aufgebaut. Was meinst du, sollen wir das vorher einmal im Garten versuchen? Nach acht Uhr schließt der Laden am See. Darüber habe ich mir beim Planen gar keine Gedanken gemacht. Hast du im Juni ein Wochenende frei?\nViele Grüße\nMalin",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
+    "points": [
+      "Was Ihnen an der Übernachtung am See gefällt",
+      "Wie Sie den Aufbau des Zeltes vorbereiten würden",
+      "Was Sie für den ersten Abend mitnehmen möchten",
+      "Welches Wochenende für Sie passt"
+    ],
+    "source_kind": "original"
+  },
+  {
+    "id": "reparaturcafe",
+    "family": "community",
+    "title": "Eine Lampe reparieren",
+    "register": "semiformal",
+    "intro": "Sie haben beim Reparaturcafé angefragt, ob Sie mit Ihrer Schreibtischlampe vorbeikommen können.",
+    "incoming": "Guten Tag,\nbringen Sie Ihre Lampe gern am Samstag mit. Damit die richtige Person Zeit für Sie hat, beschreiben Sie uns bitte kurz, was an der Lampe nicht funktioniert. Bei uns arbeiten die Besucher zusammen mit jemandem aus unserem Team. Sie können also dabeibleiben und selbst etwas lernen. Wir haben um zehn Uhr und um halb zwölf noch einen Platz frei. Bringen Sie bitte auch ein Foto mit, falls die Lampe früher anders aussah.\nFreundliche Grüße\nUte Frank",
+    "instruction": "Antworten Sie auf die E-Mail. Gehen Sie auf alle vier Punkte ein.",
+    "points": [
+      "Welches Problem Sie an der Lampe bemerkt haben",
+      "Warum Sie die Lampe behalten möchten",
+      "Was Sie beim gemeinsamen Reparieren lernen möchten",
+      "Welchen Termin Sie nehmen können"
+    ],
+    "source_kind": "original"
   }
 ]

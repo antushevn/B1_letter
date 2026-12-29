@@ -3,7 +3,7 @@
 This is practice for **Zertifikat Deutsch / telc Deutsch B1** (not Goethe, DTZ, Beruf or the scaled B1·B2 exam). Grammar drills and the DTZ picture module remain separate supplementary exercises.
 
 - One reply to a German informal or semi-formal email, four Leitpunkte, 30 minutes. The word counter is informational. The timer flags overtime but lets you finish for practice.
-- The deck contains two official writing tasks (Marianne and Irmgard Gärtner) and 18 AI-authored practice tasks (9 informal and 9 semi-formal). The full German email, instructions and four Leitpunkte appear inline.
+- The deck contains two official writing tasks (Marianne and Irmgard Gärtner) and 28 AI-authored practice tasks (14 informal and 14 semi-formal). The full German email, instructions and four Leitpunkte appear inline.
 - Tasks are drawn without repetition until the deck is exhausted. A new session resumes from completed letters in history.
 - The new original inputs are 62–121 words including greeting and sign-off; this is a design target based on the two reference samples, not an official telc length rule. The order and content of Leitpunkte are independent of exact phrasings in the incoming email.
 - Sources: [current telc Übungstest 1, PDF p. 19](https://shop.telc.net/media/catalog/product/file/2/0/20201225_5061-b00-010301_web.pdf#page=19); Zertifikat Deutsch / telc Deutsch B1, Übungssatz 2 für Integrationskurse, booklet p. 20. Further licensed sources: telc Übungstests 2–6 and Prüfungstraining (2025), though their writing prompts weren't publicly verified here.

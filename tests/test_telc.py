@@ -27,16 +27,16 @@ class ScoringTests(unittest.TestCase):
 
     def test_deck_has_no_repeats(self):
         tasks = load_tasks()
-        self.assertEqual(len(tasks), 20)
+        self.assertEqual(len(tasks), 30)
         practice = [t for t in tasks if t["source_kind"] == "original"]
-        self.assertEqual(len(practice), 18)
+        self.assertEqual(len(practice), 28)
         for task in practice:
             self.assertEqual(task["source_kind"], "original")
             lines = task["incoming"].splitlines()
             self.assertIn(lines[0], {"Hallo,", "Guten Tag,"})
             self.assertGreaterEqual(len(lines), 4)  # greeting, body, closing, sender
             self.assertTrue(60 <= len(task["incoming"].split()) <= 125)
-        self.assertEqual(sum(t["register"] == "informal" for t in practice), 9)
+        self.assertEqual(sum(t["register"] == "informal" for t in practice), 14)
         self.assertEqual({t["register"] for t in tasks}, {"informal", "semiformal"})
         for seed in range(25):
             remaining, previous, drawn = [], None, []
