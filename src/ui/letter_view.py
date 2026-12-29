@@ -20,8 +20,8 @@ LABELS = {
         "tips": "Необязательные варианты (без штрафа)", "covered": "Есть ответ", "missing": "Не раскрыто",
         "source": "Официальный пробный тест и критерии",
         "original": "Тренировочное задание · сгенерировано по формату telc, не официальное",
-        "official": "Задание по официальному материалу · ниже дан пересказ, PDF можно открыть для справки",
-        "official_instruction": "Напишите ответ адресату и раскройте все четыре пункта. Ссылка на исходный PDF — дополнительная.",
+        "official": "Официальное экзаменационное задание · краткий пересказ",
+        "official_instruction": "Напиши ответ адресату и раскрой все четыре пункта.",
         "summary_notice": "Проверка по кратко переформулированному содержанию оригинального задания.",
     },
     "de": {
@@ -34,8 +34,8 @@ LABELS = {
         "tips": "Optionale Stilvarianten (ohne Abzug)", "covered": "Bearbeitet", "missing": "Nicht bearbeitet",
         "source": "Offizieller Übungstest mit Kriterien",
         "original": "KI-erstellte Übungsaufgabe im telc-Format · keine Originalprüfungsaufgabe",
-        "official": "Aufgabe nach offiziellem Material · die Zusammenfassung steht hier, das PDF ist optional",
-        "official_instruction": "Antworte der Person und gehe auf alle vier Punkte ein. Das Original-PDF ist eine zusätzliche Quelle.",
+        "official": "Offizielle Prüfungsaufgabe · kurz zusammengefasst",
+        "official_instruction": "Antworte der Person und gehe auf alle vier Punkte ein.",
         "summary_notice": "Die Bewertung nutzt eine sinngemäße Zusammenfassung der Originalaufgabe.",
     },
     "en": {
@@ -48,8 +48,8 @@ LABELS = {
         "tips": "Optional alternatives (not penalized)", "covered": "Covered", "missing": "Not covered",
         "source": "Official practice test and criteria",
         "original": "AI-authored practice scenario in telc format · not an official exam item",
-        "official": "Based on official material · the paraphrased task is below; the PDF is optional",
-        "official_instruction": "Reply to the sender and cover all four points. The source PDF is optional.",
+        "official": "Official exam task · paraphrased summary",
+        "official_instruction": "Reply to the sender and cover all four points.",
         "summary_notice": "Grading uses a paraphrased summary of the original task.",
     },
 }
@@ -94,7 +94,6 @@ def _task_view(T, labels, task):
         st.write(labels["official_instruction"])
         for point in task["points"]:
             st.markdown(f"- {point}")
-        st.link_button(task["source_label"], task["source_url"])
         return
     st.caption(labels["original"])
     st.write(task["intro"])

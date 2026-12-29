@@ -131,8 +131,7 @@ class AppTests(unittest.TestCase):
             task = at.session_state["telc_practice"]["task"]
             old_task = task["id"]
             self.assertEqual(task["source_kind"], "official_link")
-            self.assertEqual(len(at.get("link_button")), 1)
-            self.assertEqual(at.get("link_button")[0].proto.url, task["source_url"])
+            self.assertFalse(at.get("link_button"))
             at.button(key="telc_skip").click().run()
             self.assertNotEqual(old_task, at.session_state["telc_practice"]["task"]["id"])
             self.assertTrue(at.button(key="telc_finish").disabled)
