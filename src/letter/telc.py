@@ -35,10 +35,12 @@ def load_tasks() -> tuple[dict, ...]:
         if kind not in {"official_link", "original"}:
             raise ValueError("Invalid task provenance")
         if kind == "official_link":
-            url = urlparse(task.get("source_url", ""))
-            if (url.scheme != "https" or url.hostname not in {"shop.telc.net", "www.bamf.de"}
-                    or not isinstance(task.get("source_label"), str) or not task["source_label"].strip()):
-                raise ValueError("Official link requires a verified source label and URL")
+            if not isinstance(task.get("source_label"), str) or not task["source_label"].strip():
+                raise ValueError("Official tasks require a source reference")
+            if "source_url" in task:
+                url = urlparse(task["source_url"])
+                if url.scheme != "https" or url.hostname not in {"shop.telc.net", "www.bamf.de"}:
+                    raise ValueError("Invalid official source URL")
         seen.add(task["id"])
     if not tasks:
         raise ValueError("The telc task bank is empty")

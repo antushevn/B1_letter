@@ -19,6 +19,24 @@
     "source_url": "https://shop.telc.net/media/catalog/product/file/2/0/20201225_5061-b00-010301_web.pdf#page=19"
   },
   {
+    "id": "telc-uebungssatz-2-irmgard-gaertner",
+    "family": "learning",
+    "title": "Übungssatz 2 · Irmgard Gärtner",
+    "register": "semiformal",
+    "intro": "Sie haben einen Deutschkurs besucht und möchten gerne privat weiter lernen. Sie haben deshalb Ihrer Lehrerin geschrieben. Kurz darauf schickt sie Ihnen folgende Antwort:",
+    "incoming": "Liebe(r) ....,\n\nich danke Ihnen sehr herzlich für Ihren Brief.\n\nSie fragen mich in Ihrem Brief auch, ob und wie Sie weiter lernen sollen. Nun, das ist nicht so einfach zu beantworten, weil ich dafür zuerst einige Informationen von Ihnen brauche. Es ist wichtig zu wissen, ob Sie Deutsch für Ihren Beruf brauchen, oder ob Sie einfach „nur so“ weiter lernen wollen. Möchten Sie noch einmal einen Kurs besuchen, oder wollen Sie zu Hause lernen? Lernen Sie gerne mit Büchern oder lieber mit dem Computer?\n\nIch hoffe, dass Sie mir bald antworten, damit ich Ihnen das passende Programm empfehlen kann.\n\nHerzliche Grüße\nIhre Irmgard Gärtner",
+    "instruction": "Schreiben Sie Ihrer Lehrerin einen Antwortbrief, der die folgenden Punkte enthält:",
+    "points": [
+      "Berufswünsche",
+      "Was es Neues bei Ihnen gibt?",
+      "Warum Sie Deutsch weiter lernen wollen?",
+      "Wie Sie am liebsten lernen?"
+    ],
+    "writing_hint": "Ordnen Sie die Punkte sinnvoll. Achten Sie auf Datum, Anrede, Einleitung und Schluss.",
+    "source_kind": "official_link",
+    "source_label": "Zertifikat Deutsch / telc Deutsch B1 · Übungssatz 2 für Integrationskurse, S. 20"
+  },
+  {
     "id": "parkfest",
     "family": "community",
     "title": "Ein Fest im Viertel",

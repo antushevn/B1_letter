@@ -27,7 +27,7 @@ class ScoringTests(unittest.TestCase):
 
     def test_deck_has_no_repeats(self):
         tasks = load_tasks()
-        self.assertEqual(len(tasks), 19)
+        self.assertEqual(len(tasks), 20)
         practice = [t for t in tasks if t["source_kind"] == "original"]
         self.assertEqual(len(practice), 18)
         for task in practice:
@@ -97,7 +97,8 @@ class ScoringTests(unittest.TestCase):
 
 class AppTests(unittest.TestCase):
     def test_retired_summary_in_history_continues_to_full_letter(self):
-        history = [{"module": "letter", "task_id": "official-bamf-archival-2"}]
+        history = [{"module": "letter", "task_id": task_id} for task_id in
+                   ("official-bamf-archival-2", "telc-2021-uebungstest-1-marianne")]
         with patch("src.common.storage.load_attempts", return_value=history) as load:
             at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"),
                                    default_timeout=20).run()
@@ -105,7 +106,7 @@ class AppTests(unittest.TestCase):
             self.assertFalse(at.exception)
             task = at.session_state["telc_practice"]["task"]
             self.assertEqual(task["source_kind"], "official_link")
-            self.assertTrue(task["incoming"].endswith("Herzliche Grüße\nMarianne"))
+            self.assertTrue(task["incoming"].endswith("Herzliche Grüße\nIhre Irmgard Gärtner"))
             self.assertTrue(any(item.value.split() == task["incoming"].split() for item in at.markdown))
             for point in task["points"]:
                 self.assertTrue(any(point in item.value for item in at.markdown))
