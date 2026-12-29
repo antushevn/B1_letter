@@ -20,8 +20,8 @@ LABELS = {
         "tips": "Необязательные варианты (без штрафа)", "covered": "Есть ответ", "missing": "Не раскрыто",
         "source": "Официальный пробный тест и критерии",
         "original": "Тренировочное задание · сгенерировано по формату telc, не официальное",
-        "official": "Официальный материал · открой оригинальное задание",
-        "external": "Прочти задание в PDF по ссылке ниже и напиши ответ здесь. Таймер уже запущен.",
+        "official": "Задание по официальному материалу · ниже дан пересказ, PDF можно открыть для справки",
+        "official_instruction": "Напишите ответ адресату и раскройте все четыре пункта. Ссылка на исходный PDF — дополнительная.",
         "summary_notice": "Проверка по кратко переформулированному содержанию оригинального задания.",
     },
     "de": {
@@ -34,8 +34,8 @@ LABELS = {
         "tips": "Optionale Stilvarianten (ohne Abzug)", "covered": "Bearbeitet", "missing": "Nicht bearbeitet",
         "source": "Offizieller Übungstest mit Kriterien",
         "original": "KI-erstellte Übungsaufgabe im telc-Format · keine Originalprüfungsaufgabe",
-        "official": "Offizielles Material · Originalaufgabe öffnen",
-        "external": "Lies die Aufgabe im verlinkten PDF und schreibe deine Antwort hier. Die Zeit läuft bereits.",
+        "official": "Aufgabe nach offiziellem Material · die Zusammenfassung steht hier, das PDF ist optional",
+        "official_instruction": "Antworte der Person und gehe auf alle vier Punkte ein. Das Original-PDF ist eine zusätzliche Quelle.",
         "summary_notice": "Die Bewertung nutzt eine sinngemäße Zusammenfassung der Originalaufgabe.",
     },
     "en": {
@@ -48,8 +48,8 @@ LABELS = {
         "tips": "Optional alternatives (not penalized)", "covered": "Covered", "missing": "Not covered",
         "source": "Official practice test and criteria",
         "original": "AI-authored practice scenario in telc format · not an official exam item",
-        "official": "Official material · open the original task",
-        "external": "Read the task in the linked PDF and write your answer here. The timer has started.",
+        "official": "Based on official material · the paraphrased task is below; the PDF is optional",
+        "official_instruction": "Reply to the sender and cover all four points. The source PDF is optional.",
         "summary_notice": "Grading uses a paraphrased summary of the original task.",
     },
 }
@@ -89,7 +89,11 @@ def _task_view(T, labels, task):
     st.subheader(T["task"])
     if task.get("source_kind") == "official_link":
         st.caption(labels["official"])
-        st.write(labels["external"])
+        st.write(task["intro"])
+        st.markdown(task["incoming"].replace("\n", "  \n"))
+        st.write(labels["official_instruction"])
+        for point in task["points"]:
+            st.markdown(f"- {point}")
         st.link_button(task["source_label"], task["source_url"])
         return
     st.caption(labels["original"])
