@@ -7,7 +7,7 @@ This is practice for **Zertifikat Deutsch / telc Deutsch B1** (not Goethe, DTZ, 
 - Tasks are drawn without repetition until the deck is exhausted. A new session resumes from completed letters in history.
 - The new original inputs are 62–121 words including greeting and sign-off; this is a design target based on the two reference samples, not an official telc length rule. The order and content of Leitpunkte are independent of exact phrasings in the incoming email.
 - Sources: [current telc Übungstest 1, PDF p. 19](https://shop.telc.net/media/catalog/product/file/2/0/20201225_5061-b00-010301_web.pdf#page=19); Zertifikat Deutsch / telc Deutsch B1, Übungssatz 2 für Integrationskurse, booklet p. 20. Further licensed sources: telc Übungstests 2–6 and Prüfungstraining (2025), though their writing prompts weren't publicly verified here.
-- AI grading checks all four points and assesses communication and accuracy. Python calculates the score from those judgments.
+- One AI request checks the four points against the full task. A separate request assesses communication and accuracy using the reply, audience context and register. Python calculates the score from those judgments.
 - A/B/C/D are worth 5/3/1/0 per criterion, multiplied by three for a maximum of 45. An off-topic reply scores D/D/D. A wrong situation on the correct topic sets task completion to D but preserves language grades. This is the writing subtest only; no invented pass threshold.
 - Optional style suggestions do not count as errors. Previous ratings remain in history, marked Legacy. Automatic grades are estimates, not official telc evaluations.
 

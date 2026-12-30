@@ -7,7 +7,7 @@ from streamlit.testing.v1 import AppTest
 
 from src.grammar.logic import check_exercise
 from src.letter.telc import load_tasks, next_task, resume_deck, score
-from src.letter.telc_grader import parse_assessment
+from src.letter.telc_grader import CONTENT, LANGUAGE, auto_grade, parse_assessment
 
 
 class ScoringTests(unittest.TestCase):
@@ -93,6 +93,35 @@ class ScoringTests(unittest.TestCase):
         data["points"][0]["quote"] = "am Donnerstag"
         with self.assertRaises(ValueError):
             parse_assessment(data, "Ich komme am Freitag.")
+
+    def test_changing_task_points_only_affects_content(self):
+        task = load_tasks()[0]
+        letter = "Liebe Marianne, im Mai ist es schön. Bring bitte eine Jacke mit!"
+        two_points = [{"covered": True, "quote": "im Mai"},
+                      {"covered": True, "quote": "eine Jacke"}]
+        content = {"situation": "on_task", "points": two_points + [{"covered": False}] * 2,
+                   "feedback": "Zwei Punkte."}
+        wording = {"communicative_structure": "B", "linguistic_accuracy": "A",
+                   "rationales": {"communicative_structure": "Eine Empfehlung.",
+                                  "linguistic_accuracy": "Gut verständlich."}}
+        other_task = {**task, "points": ["Anreise", "Jahreszeit", "Unterkunft", "Vorbereitung"]}
+        other_content = {**content, "points": [{"covered": False}, two_points[0],
+                                               {"covered": False}, {"covered": False}]}
+
+        with patch("src.letter.telc_grader._request_assessment",
+                   side_effect=[content, wording, other_content, wording]) as request:
+            first = auto_grade(task, letter, "de")
+            second = auto_grade(other_task, letter, "de")
+
+        calls = request.call_args_list
+        self.assertEqual([call.args[0] for call in calls], [CONTENT, LANGUAGE] * 2)
+        self.assertEqual(calls[0].args[1]["task"], task)
+        self.assertEqual(calls[2].args[1]["task"], other_task)
+        self.assertEqual(calls[1], calls[3])
+        self.assertEqual(set(calls[1].args[1]), {"candidate_submission", "feedback_language",
+                         "register", "situation_context", "allowed_error_categories"})
+        self.assertEqual(calls[1].args[1]["situation_context"], task["intro"])
+        self.assertEqual((first["telc_points"], second["telc_points"]), (27, 24))
 
 
 class AppTests(unittest.TestCase):

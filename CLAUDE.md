@@ -16,7 +16,7 @@ A LangGraph-based trainer for the B1 German exam with three practice modules:
 
 - Python 3.12
 - LangGraph — orchestrates the picture flow (human-in-the-loop interrupt)
-- Anthropic Claude API — Sonnet (`claude-sonnet-5`, effort "low") for the two grading calls;
+- Anthropic Claude API — Sonnet (`claude-sonnet-5`, effort "low") for live grading;
   Haiku for legacy offline content generation (see `src/common/llm.py`)
 - Streamlit — multi-page web UI (`st.navigation`)
 
@@ -71,7 +71,7 @@ data/
 Key design decisions:
 
 - **Cost control**: content that can be pre-generated lives in `data/` and ships with the repo.
-  The grammar module makes **zero** API calls; automatic letter and picture rating each make one grading call (Sonnet). `await_*` nodes are `interrupt()` nodes — the graph pauses and resumes
+  The grammar module makes **zero** API calls; letter rating uses separate Sonnet requests for task fulfilment and language, and picture rating uses one request. `await_*` nodes are `interrupt()` nodes — the graph pauses and resumes
   via `Command(resume=...)` across Streamlit reruns (MemorySaver checkpointer, thread_id per session).
 - **Error taxonomy is the integration point**: `storage.ERROR_CATEGORIES` tags every graded error
   (letter + picture) and every grammar topic declares which categories it trains
